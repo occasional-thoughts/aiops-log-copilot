@@ -1,0 +1,70 @@
+{
+  "lines": 558782,
+  "true_types": 27,
+  "tuned_on": {
+    "lines": 111756,
+    "depth": 3,
+    "similarity": 0.7
+  },
+  "mask parser": {
+    "groups": 38,
+    "grouping_accuracy": 0.9984913615685544
+  },
+  "drain default (depth 4, similarity 0.5)": {
+    "groups": 35,
+    "grouping_accuracy": 0.8462423628534921
+  },
+  "drain tuned on the other sample": {
+    "groups": 36,
+    "grouping_accuracy": 0.9984913615685544
+  },
+  "open_world": {
+    "held_out_types": [
+      "E4",
+      "E2",
+      "E6"
+    ],
+    "held_out_lines": 24296,
+    "held_out_lines_called_novel": 1.0,
+    "known_lines": 267243,
+    "known_lines_wrongly_called_novel": 4.490295349176592e-05
+  },
+  "drain_templates_tuned": [
+    "Receiving block <*> src: <*> dest: <*>",
+    "PacketResponder <*> for block <*> terminating",
+    "Received block <*> of size <*> from <*>",
+    "BLOCK* ask <*> to replicate <*> to datanode(s) <*> <*>",
+    "<*> Served block <*> to <*>",
+    "BLOCK* NameSystem.allocateBlock: <*> <*>",
+    "BLOCK* NameSystem.addStoredBlock: blockMap updated: <*> is added to <*> size <*>",
+    "Verification succeeded for <*>",
+    "writeBlock <*> received exception java.io.IOException: Could not read from stream",
+    "Receiving empty packet for block <*>",
+    "Deleting block <*> file <*>",
+    "Received block <*> src: <*> dest: <*> of size <*>",
+    "<*> Starting thread to transfer block <*> to <*>, <*>",
+    "<*> Starting thread to transfer block <*> to <*>",
+    "<*>:Transmitted block <*> to <*>",
+    "writeBlock <*> received exception <*>",
+    "BLOCK* ask <*> to replicate <*> to datanode(s) <*>",
+    "writeBlock <*> received exception java.io.IOException: Connection reset by peer",
+    "BLOCK* NameSystem.delete: <*> is added to invalidSet of <*>",
+    "Unexpected error trying to delete block <*>. BlockInfo not found in volumeMap.",
+    "<*>:Got exception while serving <*> to <*>:",
+    "BLOCK* NameSystem.addStoredBlock: Redundant addStoredBlock request received for <*> on <*> size 67108864",
+    "<*>:Exception writing block <*> to mirror <*>",
+    "Exception in receiveBlock for block <*> java.io.EOFException",
+    "<*>:Failed to transfer <*> to <*> got java.io.IOException: Connection reset by peer",
+    "writeBlock <*> received exception java.io.IOException: Block <*> is valid, and cannot be written to.",
+    "BLOCK* NameSystem.addStoredBlock: addStoredBlock request received for <*> on <*> size <*> But it does not belong to any file.",
+    "Changing block file offset of block <*> from 0 to <*> meta file offset to <*>",
+    "PacketResponder 0 for block <*> Interrupted.",
+    "PendingReplicationMonitor timed out block <*>",
+    "writeBlock <*> received exception java.io.IOException: <*> <*>",
+    "Exception in receiveBlock for block <*> java.io.IOException: Connection reset by peer",
+    "Adding an already existing block <*>",
+    "PacketResponder <*> 2 Exception java.io.EOFException",
+    "Exception in receiveBlock for block <*> java.net.SocketTimeoutException: 490000 millis timeout while waiting for channel to be ready for write. ch : java.nio.channels.SocketChannel[connected local=<*> remote=<*>]",
+    "PacketResponder <*> 1 Exception java.io.IOException: The stream is closed"
+  ]
+}

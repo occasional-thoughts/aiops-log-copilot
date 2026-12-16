@@ -1,0 +1,318 @@
+{
+  "folds": [
+    {
+      "train_sessions": 172518,
+      "test_anomaly_rate": 0.02156296734253817,
+      "test_anomalies": 1240,
+      "test_starts_at_share": 0.4,
+      "models": {
+        "keyword rule": {
+          "precision": 0.995398773006135,
+          "recall": 0.5233870967741936,
+          "f1": 0.6860465116279071,
+          "flagged": 652,
+          "average_precision": 0.5312560624035659,
+          "auc": 0.7616668893034584,
+          "cut": 0.5,
+          "sessions": 57506,
+          "anomalies": 1240,
+          "flagged_share_val": 0.120387437832574,
+          "flagged_share_test": 0.01133794734462491
+        },
+        "isolation forest, no duration": {
+          "precision": 0.9937555753791257,
+          "recall": 0.8983870967741936,
+          "f1": 0.9436679373146971,
+          "flagged": 1121,
+          "average_precision": 0.9735538442990699,
+          "auc": 0.9994812371649412,
+          "cut": 0.018251736027143473,
+          "sessions": 57506,
+          "anomalies": 1240,
+          "flagged_share_val": 0.025110423260181546,
+          "flagged_share_test": 0.0194936180572462
+        },
+        "gradient boosting": {
+          "precision": 0.9983844911147012,
+          "recall": 0.9967741935483871,
+          "f1": 0.9975786924939467,
+          "flagged": 1238,
+          "average_precision": 0.9998984355091549,
+          "auc": 0.9999978214082188,
+          "cut": 0.9654054826320225,
+          "sessions": 57506,
+          "anomalies": 1240,
+          "flagged_share_val": 0.02804924703509199,
+          "flagged_share_test": 0.02152818836295343
+        },
+        "sequence model (biggest surprise)": {
+          "precision": 0.951240376390077,
+          "recall": 0.896774193548387,
+          "f1": 0.9232046492320464,
+          "flagged": 1169,
+          "average_precision": 0.9174018534473578,
+          "auc": 0.9967593733911387,
+          "cut": 5.9159393310546875,
+          "sessions": 57506,
+          "anomalies": 1240,
+          "flagged_share_val": 0.03771780335964943,
+          "flagged_share_test": 0.020328313567279935
+        }
+      }
+    },
+    {
+      "train_sessions": 258777,
+      "test_anomaly_rate": 0.027857962647375927,
+      "test_anomalies": 1602,
+      "test_starts_at_share": 0.55,
+      "models": {
+        "keyword rule": {
+          "precision": 1.0,
+          "recall": 0.32709113607990015,
+          "f1": 0.49294449670743185,
+          "flagged": 524,
+          "average_precision": 0.3458370060760745,
+          "auc": 0.66354556803995,
+          "cut": 0.5,
+          "sessions": 57506,
+          "anomalies": 1602,
+          "flagged_share_val": 0.00890341877369318,
+          "flagged_share_test": 0.009112092651201614
+        },
+        "isolation forest, no duration": {
+          "precision": 0.04267919701940722,
+          "recall": 0.9581772784019975,
+          "f1": 0.08171848381601364,
+          "flagged": 35966,
+          "average_precision": 0.45858829515797883,
+          "auc": 0.9499369616685498,
+          "cut": -0.03623169886961208,
+          "sessions": 57506,
+          "anomalies": 1602,
+          "flagged_share_val": 0.014902792752060655,
+          "flagged_share_test": 0.6254303898723611
+        },
+        "gradient boosting": {
+          "precision": 0.9960835509138382,
+          "recall": 0.9525593008739076,
+          "f1": 0.9738353541799618,
+          "flagged": 1532,
+          "average_precision": 0.9936365184516119,
+          "auc": 0.9997494701993144,
+          "cut": 0.3342077088673032,
+          "sessions": 57506,
+          "anomalies": 1602,
+          "flagged_share_val": 0.01679824713942893,
+          "flagged_share_test": 0.026640698361910062
+        },
+        "sequence model (biggest surprise)": {
+          "precision": 0.04732923658709525,
+          "recall": 1.0,
+          "f1": 0.09038081805359663,
+          "flagged": 33848,
+          "average_precision": 0.4564403804924755,
+          "auc": 0.9474066408296156,
+          "cut": 6.500667572021484,
+          "sessions": 57506,
+          "anomalies": 1602,
+          "flagged_share_val": 0.01787639550655584,
+          "flagged_share_test": 0.5885994504921226
+        }
+      }
+    },
+    {
+      "train_sessions": 345036,
+      "test_anomaly_rate": 0.035544117135603244,
+      "test_anomalies": 2044,
+      "test_starts_at_share": 0.7,
+      "models": {
+        "keyword rule": {
+          "precision": 1.0,
+          "recall": 0.6086105675146771,
+          "f1": 0.7566909975669099,
+          "flagged": 1244,
+          "average_precision": 0.6225221593485727,
+          "auc": 0.8043052837573386,
+          "cut": 0.5,
+          "sessions": 57506,
+          "anomalies": 2044,
+          "flagged_share_val": 0.013911591833895594,
+          "flagged_share_test": 0.021632525301707648
+        },
+        "isolation forest, no duration": {
+          "precision": 0.9957983193277311,
+          "recall": 0.4637964774951076,
+          "f1": 0.6328437917222964,
+          "flagged": 952,
+          "average_precision": 0.9978299068567441,
+          "auc": 0.9999378552307918,
+          "cut": 0.1517844066217603,
+          "sessions": 57506,
+          "anomalies": 2044,
+          "flagged_share_val": 0.030170764789761068,
+          "flagged_share_test": 0.016554794282335757
+        },
+        "gradient boosting": {
+          "precision": 0.998046875,
+          "recall": 1.0,
+          "f1": 0.9990224828934506,
+          "flagged": 2048,
+          "average_precision": 0.9999985659888893,
+          "auc": 0.999999947073298,
+          "cut": 0.029958486145884825,
+          "sessions": 57506,
+          "anomalies": 2044,
+          "flagged_share_val": 0.0340833999930442,
+          "flagged_share_test": 0.03561367509477272
+        },
+        "sequence model (biggest surprise)": {
+          "precision": 0.9926082365364308,
+          "recall": 0.9197651663405088,
+          "f1": 0.9547993905535805,
+          "flagged": 1894,
+          "average_precision": 0.9812539777702393,
+          "auc": 0.9991230310120127,
+          "cut": 6.101510047912598,
+          "sessions": 57506,
+          "anomalies": 2044,
+          "flagged_share_val": 0.02944040621848155,
+          "flagged_share_test": 0.03293569366674782
+        }
+      }
+    },
+    {
+      "train_sessions": 431295,
+      "test_anomaly_rate": 0.01093798907940041,
+      "test_anomalies": 629,
+      "test_starts_at_share": 0.85,
+      "models": {
+        "keyword rule": {
+          "precision": 1.0,
+          "recall": 0.1891891891891892,
+          "f1": 0.3181818181818182,
+          "flagged": 119,
+          "average_precision": 0.19805782898329763,
+          "auc": 0.5945945945945946,
+          "cut": 0.5,
+          "sessions": 57506,
+          "anomalies": 629,
+          "flagged_share_val": 0.022449831321949013,
+          "flagged_share_test": 0.0020693492852919696
+        },
+        "isolation forest, no duration": {
+          "precision": 0.2897374701670644,
+          "recall": 0.9650238473767886,
+          "f1": 0.44566813509544784,
+          "flagged": 2095,
+          "average_precision": 0.7699821205973435,
+          "auc": 0.9644654505484221,
+          "cut": -0.018637597155240382,
+          "sessions": 57506,
+          "anomalies": 629,
+          "flagged_share_val": 0.056620178763955066,
+          "flagged_share_test": 0.03643098111501408
+        },
+        "gradient boosting": {
+          "precision": 1.0,
+          "recall": 0.9920508744038156,
+          "f1": 0.9960095770151637,
+          "flagged": 624,
+          "average_precision": 0.9994519287088947,
+          "auc": 0.9999926765796149,
+          "cut": 0.9840194002480941,
+          "sessions": 57506,
+          "anomalies": 629,
+          "flagged_share_val": 0.03731784509442493,
+          "flagged_share_test": 0.010851041630438563
+        },
+        "sequence model (biggest surprise)": {
+          "precision": 0.6624472573839663,
+          "recall": 0.9984101748807631,
+          "f1": 0.7964489537095751,
+          "flagged": 948,
+          "average_precision": 0.9692153035336086,
+          "auc": 0.9995590434416631,
+          "cut": 5.389584064483643,
+          "sessions": 57506,
+          "anomalies": 629,
+          "flagged_share_val": 0.038882899175738186,
+          "flagged_share_test": 0.01648523632316628
+        }
+      }
+    }
+  ],
+  "summary": {
+    "keyword rule": {
+      "f1_per_fold": [
+        0.6860465116279071,
+        0.49294449670743185,
+        0.7566909975669099,
+        0.3181818181818182
+      ],
+      "f1_mean": 0.5634659560210168,
+      "f1_min": 0.3181818181818182,
+      "f1_max": 0.7566909975669099,
+      "average_precision_per_fold": [
+        0.5312560624035659,
+        0.3458370060760745,
+        0.6225221593485727,
+        0.19805782898329763
+      ],
+      "average_precision_mean": 0.4244182642028777
+    },
+    "isolation forest, no duration": {
+      "f1_per_fold": [
+        0.9436679373146971,
+        0.08171848381601364,
+        0.6328437917222964,
+        0.44566813509544784
+      ],
+      "f1_mean": 0.5259745869871137,
+      "f1_min": 0.08171848381601364,
+      "f1_max": 0.9436679373146971,
+      "average_precision_per_fold": [
+        0.9735538442990699,
+        0.45858829515797883,
+        0.9978299068567441,
+        0.7699821205973435
+      ],
+      "average_precision_mean": 0.7999885417277841
+    },
+    "gradient boosting": {
+      "f1_per_fold": [
+        0.9975786924939467,
+        0.9738353541799618,
+        0.9990224828934506,
+        0.9960095770151637
+      ],
+      "f1_mean": 0.9916115266456307,
+      "f1_min": 0.9738353541799618,
+      "f1_max": 0.9990224828934506,
+      "average_precision_per_fold": [
+        0.9998984355091549,
+        0.9936365184516119,
+        0.9999985659888893,
+        0.9994519287088947
+      ],
+      "average_precision_mean": 0.9982463621646377
+    },
+    "sequence model (biggest surprise)": {
+      "f1_per_fold": [
+        0.9232046492320464,
+        0.09038081805359663,
+        0.9547993905535805,
+        0.7964489537095751
+      ],
+      "f1_mean": 0.6912084528871997,
+      "f1_min": 0.09038081805359663,
+      "f1_max": 0.9547993905535805,
+      "average_precision_per_fold": [
+        0.9174018534473578,
+        0.4564403804924755,
+        0.9812539777702393,
+        0.9692153035336086
+      ],
+      "average_precision_mean": 0.8310778788109203
+    }
+  }
+}

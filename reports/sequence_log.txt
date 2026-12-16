@@ -1,0 +1,14 @@
+learning from 333,878 normal training sessions; stopping on 111,011 normal validation sessions
+13,578 different event orders among the normal training sessions
+  epoch  1  validation loss on normal sessions 0.4916
+  epoch  2  validation loss on normal sessions 0.3974
+  epoch  3  validation loss on normal sessions 0.3654
+  epoch  4  validation loss on normal sessions 0.3466
+  epoch  5  validation loss on normal sessions 0.3703
+  epoch  6  validation loss on normal sessions 0.3615
+variant (cut-off from validation)       precision  recall    F1   average precision   validation AP
+biggest surprise                           0.617   0.980  0.757          0.952          0.959   flagged val/test 3.4% / 2.3%
+average surprise                           0.310   0.867  0.456          0.826          0.712   flagged val/test 2.7% / 4.1%
+misses outside top 3                       0.507   0.575  0.539          0.325          0.495   flagged val/test 2.2% / 1.7%
+chosen on validation: biggest surprise
+done in 482 s

@@ -1,0 +1,68 @@
+{
+  "cut": 0.16131407320872776,
+  "checkpoints": [
+    4,
+    8,
+    16,
+    32
+  ],
+  "session_level_test": {
+    "precision": 1.0,
+    "recall": 0.9970220369267421,
+    "f1": 0.9985087980912616,
+    "flagged": 1674
+  },
+  "test_sessions": 115013,
+  "test_anomalies": 1679,
+  "by_checkpoint": [
+    {
+      "checkpoint_events": 4,
+      "new_anomalies_caught": 10,
+      "new_false_alarms": 0,
+      "cumulative_recall": 0.005955926146515783,
+      "cumulative_precision": 1.0
+    },
+    {
+      "checkpoint_events": 8,
+      "new_anomalies_caught": 141,
+      "new_false_alarms": 0,
+      "cumulative_recall": 0.08993448481238833,
+      "cumulative_precision": 1.0
+    },
+    {
+      "checkpoint_events": 16,
+      "new_anomalies_caught": 78,
+      "new_false_alarms": 0,
+      "cumulative_recall": 0.13639070875521145,
+      "cumulative_precision": 1.0
+    },
+    {
+      "checkpoint_events": 32,
+      "new_anomalies_caught": 0,
+      "new_false_alarms": 0,
+      "cumulative_recall": 0.13639070875521145,
+      "cumulative_precision": 1.0
+    },
+    {
+      "checkpoint_events": "at close",
+      "new_anomalies_caught": 1445,
+      "new_false_alarms": 0
+    }
+  ],
+  "lead_time_seconds": {
+    "anomalies_caught_before_the_session_ended": 229,
+    "median": 84.0,
+    "p90": 2555.0
+  },
+  "replay": {
+    "lines": 400000,
+    "seconds": 23.012243032455444,
+    "lines_per_second": 17382.0517815607,
+    "alerts": 2367,
+    "novel_message_alerts": 0,
+    "comparable_sessions": 346,
+    "agreement_with_offline": 1.0,
+    "offline_flagged_not_online": 0,
+    "online_flagged_not_offline": 0
+  }
+}

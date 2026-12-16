@@ -1,0 +1,78 @@
+{
+  "machines": 203,
+  "machines_with_enough_sessions": 202,
+  "overall_anomaly_rate": 0.029280371995318757,
+  "null_95th_percentile_of_largest_lift": 1.2707698249350803,
+  "largest_lift": 5.9837951866576,
+  "notable_machines": 6,
+  "top": [
+    {
+      "machine": "10.251.39.160",
+      "sessions": 7220,
+      "anomalous": 1265,
+      "lift": 5.9837951866576
+    },
+    {
+      "machine": "10.251.106.10",
+      "sessions": 9385,
+      "anomalous": 1495,
+      "lift": 5.440393689253902
+    },
+    {
+      "machine": "10.251.123.33",
+      "sessions": 7885,
+      "anomalous": 878,
+      "lift": 3.8029114870572016
+    },
+    {
+      "machine": "10.251.107.50",
+      "sessions": 8918,
+      "anomalous": 772,
+      "lift": 2.9564683443568764
+    },
+    {
+      "machine": "10.251.91.32",
+      "sessions": 9887,
+      "anomalous": 427,
+      "lift": 1.4749820910459237
+    },
+    {
+      "machine": "10.251.107.227",
+      "sessions": 9949,
+      "anomalous": 390,
+      "lift": 1.3387780221780246
+    },
+    {
+      "machine": "10.251.42.84",
+      "sessions": 10121,
+      "anomalous": 359,
+      "lift": 1.2114191152558504
+    },
+    {
+      "machine": "10.251.91.84",
+      "sessions": 10128,
+      "anomalous": 342,
+      "lift": 1.153256214819499
+    },
+    {
+      "machine": "10.251.31.5",
+      "sessions": 10114,
+      "anomalous": 336,
+      "lift": 1.1345920859521765
+    },
+    {
+      "machine": "10.250.10.223",
+      "sessions": 10151,
+      "anomalous": 325,
+      "lift": 1.0934474898250235
+    }
+  ],
+  "persistence": {
+    "machines_compared": 202,
+    "spearman_train_vs_test": -0.0439727231537628,
+    "top10_overlap": 3
+  },
+  "model_vs_labels_on_test": {
+    "spearman": 0.9972013244662556
+  }
+}

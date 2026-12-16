@@ -1,0 +1,66 @@
+  1,000,000 lines, 66,167 blocks, 38 templates so far
+  2,000,000 lines, 108,047 blocks, 44 templates so far
+  3,000,000 lines, 142,464 blocks, 46 templates so far
+  4,000,000 lines, 207,246 blocks, 46 templates so far
+  5,000,000 lines, 243,173 blocks, 49 templates so far
+  6,000,000 lines, 286,290 blocks, 49 templates so far
+  7,000,000 lines, 356,172 blocks, 51 templates so far
+  8,000,000 lines, 399,352 blocks, 52 templates so far
+  9,000,000 lines, 459,106 blocks, 54 templates so far
+  10,000,000 lines, 504,138 blocks, 54 templates so far
+  11,000,000 lines, 575,061 blocks, 54 templates so far
+11,175,629 events, 575,061 blocks, 54 templates, 0 lines skipped in 81 s
+    0  Receiving block <BLK> src: <IP> dest: <IP>
+    1  BLOCK* NameSystem.allocateBlock: <PATH>. <BLK>
+    2  PacketResponder <NUM> for block <BLK> terminating
+    3  Received block <BLK> of size <NUM> from <IP>
+    4  BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <NUM>
+    5  Received block <BLK> src: <IP> dest: <IP> of size <NUM>
+    6  <IP>:Transmitted block <BLK> to <IP>
+    7  <IP> Starting thread to transfer block <BLK> to <IP>, <IP>
+    8  BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP> <IP>
+    9  <IP> Served block <BLK> to <IP>
+   10  BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>
+   11  <IP> Starting thread to transfer block <BLK> to <IP>
+   12  Verification succeeded for <BLK>
+   13  writeBlock <BLK> received exception java.net.SocketTimeoutException
+   14  PacketResponder <BLK> <NUM> Exception java.io.EOFException
+   15  writeBlock <BLK> received exception java.io.IOException: Could not read from stream
+   16  Deleting block <BLK> file <PATH>/<BLK>
+   17  Receiving empty packet for block <BLK>
+   18  Exception in receiveBlock for block <BLK> java.io.IOException: Connection reset by peer
+   19  writeBlock <BLK> received exception java.io.IOException: Connection reset by peer
+   20  BLOCK* NameSystem.addStoredBlock: Redundant addStoredBlock request received for <BLK> on <IP> size <NUM>
+   21  PacketResponder <BLK> <NUM> Exception java.net.SocketTimeoutException: <NUM> millis timeout while waiting for channel to be ready for read. ch : java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]
+   22  PacketResponder <BLK> <NUM> Exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]. <NUM> millis timeout left.
+   23  Exception in receiveBlock for block <BLK> java.io.EOFException
+   24  writeBlock <BLK> received exception java.io.EOFException
+   25  PacketResponder <NUM> for block <BLK> Interrupted.
+   26  Changing block file offset of block <BLK> from <NUM> to <NUM> meta file offset to <NUM>
+   27  <IP>:Exception writing block <BLK> to mirror <IP>
+   28  Exception in receiveBlock for block <BLK> java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]. <NUM> millis timeout left.
+   29  writeBlock <BLK> received exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]. <NUM> millis timeout left.
+   30  PacketResponder <BLK> <NUM> Exception java.io.IOException: Broken pipe
+   31  writeBlock <BLK> received exception java.io.IOException: Block <BLK> is valid, and cannot be written to.
+   32  <IP>:Failed to transfer <BLK> to <IP> got java.io.IOException: Connection reset by peer
+   33  BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>
+   34  Unexpected error trying to delete block <BLK>. BlockInfo not found in volumeMap.
+   35  BLOCK* NameSystem.addStoredBlock: addStoredBlock request received for <BLK> on <IP> size <NUM> But it does not belong to any file.
+   36  <IP>:Got exception while serving <BLK> to <IP>:
+   37  PacketResponder <BLK> <NUM> Exception java.io.IOException: Connection reset by peer
+   38  Exception in receiveBlock for block <BLK> java.net.SocketTimeoutException: <NUM> millis timeout while waiting for channel to be ready for write. ch : java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]
+   39  writeBlock <BLK> received exception java.net.SocketTimeoutException: <NUM> millis timeout while waiting for channel to be ready for write. ch : java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]
+   40  Exception in receiveBlock for block <BLK> java.nio.channels.ClosedByInterruptException
+   41  writeBlock <BLK> received exception java.nio.channels.ClosedByInterruptException
+   42  Reopen Block <BLK>
+   43  PacketResponder <BLK> <NUM> Exception java.nio.channels.ClosedByInterruptException
+   44  BLOCK* Removing block <BLK> from neededReplications as it does not belong to any file.
+   45  PendingReplicationMonitor timed out block <BLK>
+   46  writeBlock <BLK> received exception java.net.SocketTimeoutException: <NUM> millis timeout while waiting for channel to be ready for read. ch : java.nio.channels.SocketChannel[connected local=<IP> remote=<IP>]
+   47  writeBlock <BLK> received exception java.io.IOException: Interrupted receiveBlock
+   48  PacketResponder <BLK> <NUM> Exception java.io.InterruptedIOException: Interruped while waiting for IO on channel java.nio.channels.SocketChannel[closed]. <NUM> millis timeout left.
+   49  writeBlock <BLK> received exception java.net.NoRouteToHostException: No route to host
+   50  writeBlock <BLK> received exception java.io.IOException: Broken pipe
+   51  Adding an already existing block <BLK>
+   52  Exception in receiveBlock for block <BLK> java.io.IOException: Broken pipe
+   53  PacketResponder <BLK> <NUM> Exception java.io.IOException: The stream is closed

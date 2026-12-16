@@ -1,0 +1,4 @@
+stale    isolation forest, no duration      F1 0.049 precision 0.025 recall 0.920 AP 0.750  flagged val 1.5% -> test 58.8%
+stale    sequence model (biggest surprise)  F1 0.053 precision 0.027 recall 1.000 AP 0.853  flagged val 1.8% -> test 59.1%
+retrain  isolation forest, no duration      F1 0.053 precision 0.027 recall 1.000 AP 0.742  flagged val 3.1% -> test 58.9%
+retrain  sequence model (biggest surprise)  F1 0.656 precision 0.489 recall 0.998 AP 0.956  flagged val 3.4% -> test 3.3%

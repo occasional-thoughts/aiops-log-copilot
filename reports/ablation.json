@@ -1,0 +1,286 @@
+[
+  {
+    "removed_so_far": [],
+    "n_removed": 0,
+    "f1": 0.9985087980912616,
+    "precision": 1.0,
+    "recall": 0.9970220369267421,
+    "average_precision": 0.9997628788436509,
+    "next_to_remove": "event_34",
+    "next_to_remove_label": "Unexpected error trying to delete block <BLK>. BlockInfo not found in volumeMap.",
+    "share_of_gain": 0.27918270480578816
+  },
+  {
+    "removed_so_far": [
+      "event_34"
+    ],
+    "n_removed": 1,
+    "f1": 0.9982100238663484,
+    "precision": 1.0,
+    "recall": 0.9964264443120905,
+    "average_precision": 0.9997439982754188,
+    "next_to_remove": "event_4",
+    "next_to_remove_label": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <NUM>",
+    "share_of_gain": 0.34447588528652
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4"
+    ],
+    "n_removed": 2,
+    "f1": 0.9961136023916293,
+    "precision": 1.0,
+    "recall": 0.9922572960095295,
+    "average_precision": 0.9995282838172388,
+    "next_to_remove": "distinct_events",
+    "next_to_remove_label": "distinct_events",
+    "share_of_gain": 0.48154780458649826
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events"
+    ],
+    "n_removed": 3,
+    "f1": 0.9982100238663484,
+    "precision": 1.0,
+    "recall": 0.9964264443120905,
+    "average_precision": 0.9996423222410606,
+    "next_to_remove": "n_events",
+    "next_to_remove_label": "n_events",
+    "share_of_gain": 0.3527136160614971
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events",
+      "n_events"
+    ],
+    "n_removed": 4,
+    "f1": 0.9946107784431137,
+    "precision": 1.0,
+    "recall": 0.9892793329362716,
+    "average_precision": 0.9980084229761957,
+    "next_to_remove": "problems",
+    "next_to_remove_label": "problems",
+    "share_of_gain": 0.23619255233560732
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events",
+      "n_events",
+      "problems"
+    ],
+    "n_removed": 5,
+    "f1": 0.9390975071000316,
+    "precision": 0.9986577181208054,
+    "recall": 0.8862418106015485,
+    "average_precision": 0.8900399072959728,
+    "next_to_remove": "event_3",
+    "next_to_remove_label": "Received block <BLK> of size <NUM> from <IP>",
+    "share_of_gain": 0.39195696809431146
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events",
+      "n_events",
+      "problems",
+      "event_3"
+    ],
+    "n_removed": 6,
+    "f1": 0.9411023622047244,
+    "precision": 0.9986631016042781,
+    "recall": 0.889815366289458,
+    "average_precision": 0.8934541721853665,
+    "next_to_remove": "event_2",
+    "next_to_remove_label": "PacketResponder <NUM> for block <BLK> terminating",
+    "share_of_gain": 0.390988763457992
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events",
+      "n_events",
+      "problems",
+      "event_3",
+      "event_2"
+    ],
+    "n_removed": 7,
+    "f1": 0.9407687460617516,
+    "precision": 0.9986622073578595,
+    "recall": 0.8892197736748064,
+    "average_precision": 0.8928385382772999,
+    "next_to_remove": "event_0",
+    "next_to_remove_label": "Receiving block <BLK> src: <IP> dest: <IP>",
+    "share_of_gain": 0.39103727210971806
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events",
+      "n_events",
+      "problems",
+      "event_3",
+      "event_2",
+      "event_0"
+    ],
+    "n_removed": 8,
+    "f1": 0.6700949367088607,
+    "precision": 0.9976442873969376,
+    "recall": 0.5044669446098868,
+    "average_precision": 0.5142241992179875,
+    "next_to_remove": "event_5",
+    "next_to_remove_label": "Received block <BLK> src: <IP> dest: <IP> of size <NUM>",
+    "share_of_gain": 0.28197748583248083
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events",
+      "n_events",
+      "problems",
+      "event_3",
+      "event_2",
+      "event_0",
+      "event_5"
+    ],
+    "n_removed": 9,
+    "f1": 0.6432606941081518,
+    "precision": 0.9974968710888611,
+    "recall": 0.47468731387730795,
+    "average_precision": 0.48465333265568056,
+    "next_to_remove": "event_16",
+    "next_to_remove_label": "Deleting block <BLK> file <PATH>/<BLK>",
+    "share_of_gain": 0.5850679103428515
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events",
+      "n_events",
+      "problems",
+      "event_3",
+      "event_2",
+      "event_0",
+      "event_5",
+      "event_16"
+    ],
+    "n_removed": 10,
+    "f1": 0.6271947733768884,
+    "precision": 0.9974025974025974,
+    "recall": 0.45741512805241213,
+    "average_precision": 0.46740104417001316,
+    "next_to_remove": "event_6",
+    "next_to_remove_label": "<IP>:Transmitted block <BLK> to <IP>",
+    "share_of_gain": 0.3166306709939871
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events",
+      "n_events",
+      "problems",
+      "event_3",
+      "event_2",
+      "event_0",
+      "event_5",
+      "event_16",
+      "event_6"
+    ],
+    "n_removed": 11,
+    "f1": 0.6677240285487709,
+    "precision": 0.9988137603795967,
+    "recall": 0.5014889815366289,
+    "average_precision": 0.5113568208292838,
+    "next_to_remove": "event_33",
+    "next_to_remove_label": "BLOCK* NameSystem.delete: <BLK> is added to invalidSet of <IP>",
+    "share_of_gain": 0.36837317444444706
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events",
+      "n_events",
+      "problems",
+      "event_3",
+      "event_2",
+      "event_0",
+      "event_5",
+      "event_16",
+      "event_6",
+      "event_33"
+    ],
+    "n_removed": 12,
+    "f1": 0.6477379095163806,
+    "precision": 0.6802096985583224,
+    "recall": 0.6182251340083383,
+    "average_precision": 0.5944835336179515,
+    "next_to_remove": "event_10",
+    "next_to_remove_label": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+    "share_of_gain": 0.2729599100600765
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events",
+      "n_events",
+      "problems",
+      "event_3",
+      "event_2",
+      "event_0",
+      "event_5",
+      "event_16",
+      "event_6",
+      "event_33",
+      "event_10"
+    ],
+    "n_removed": 13,
+    "f1": 0.7009671179883945,
+    "precision": 1.0,
+    "recall": 0.5396069088743299,
+    "average_precision": 0.5470606144753376,
+    "next_to_remove": "event_15",
+    "next_to_remove_label": "writeBlock <BLK> received exception java.io.IOException: Could not read from stream",
+    "share_of_gain": 0.4001166808746618
+  },
+  {
+    "removed_so_far": [
+      "event_34",
+      "event_4",
+      "distinct_events",
+      "n_events",
+      "problems",
+      "event_3",
+      "event_2",
+      "event_0",
+      "event_5",
+      "event_16",
+      "event_6",
+      "event_33",
+      "event_10",
+      "event_15"
+    ],
+    "n_removed": 14,
+    "f1": 0.354728446638815,
+    "precision": 0.48951781970649894,
+    "recall": 0.27814175104228706,
+    "average_precision": 0.24211696184864198,
+    "next_to_remove": "event_11",
+    "next_to_remove_label": "<IP> Starting thread to transfer block <BLK> to <IP>",
+    "share_of_gain": 0.3218396743486935
+  }
+]

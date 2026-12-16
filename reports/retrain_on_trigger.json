@@ -1,0 +1,70 @@
+{
+  "test_hours": [
+    35,
+    38
+  ],
+  "test_sessions": 119494,
+  "test_anomaly_rate": 0.01616817580799036,
+  "plans": {
+    "stale": {
+      "train_sessions": 258777,
+      "validation_sessions": 57506,
+      "isolation forest, no duration": {
+        "precision": 0.02529988474180742,
+        "recall": 0.9202898550724637,
+        "f1": 0.049245938871885775,
+        "flagged": 70277,
+        "average_precision": 0.7501063502589825,
+        "auc": 0.9232520227289962,
+        "cut": -0.03623169886961208,
+        "sessions": 119494,
+        "anomalies": 1932,
+        "flagged_share_val": 0.014902792752060655,
+        "flagged_share_test": 0.5881215793261586
+      },
+      "sequence model (biggest surprise)": {
+        "precision": 0.02734142820752314,
+        "recall": 1.0,
+        "f1": 0.05322753946607158,
+        "flagged": 70662,
+        "average_precision": 0.8532362543263747,
+        "auc": 0.9609471230774385,
+        "cut": 4.8073296546936035,
+        "sessions": 119494,
+        "anomalies": 1932,
+        "flagged_share_val": 0.01817201683302612,
+        "flagged_share_test": 0.5913434984183307
+      }
+    },
+    "retrain": {
+      "train_sessions": 388390,
+      "validation_sessions": 67177,
+      "isolation forest, no duration": {
+        "precision": 0.02743110278144567,
+        "recall": 1.0,
+        "f1": 0.05339745450022802,
+        "flagged": 70431,
+        "average_precision": 0.742196879349268,
+        "auc": 0.9477995166851391,
+        "cut": -0.0918177690324028,
+        "sessions": 119494,
+        "anomalies": 1932,
+        "flagged_share_val": 0.031483990056120396,
+        "flagged_share_test": 0.5894103469630274
+      },
+      "sequence model (biggest surprise)": {
+        "precision": 0.4886018237082067,
+        "recall": 0.9984472049689441,
+        "f1": 0.6561224489795919,
+        "flagged": 3948,
+        "average_precision": 0.9556397041242366,
+        "auc": 0.9990855470544542,
+        "cut": 4.277088165283203,
+        "sessions": 119494,
+        "anomalies": 1932,
+        "flagged_share_val": 0.034133706476919184,
+        "flagged_share_test": 0.033039315781545515
+      }
+    }
+  }
+}

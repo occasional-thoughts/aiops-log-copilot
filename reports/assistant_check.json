@@ -1,0 +1,213 @@
+{
+  "explanations": {
+    "sampled_true_anomalies": 300,
+    "top_reason_is_a_message": 278,
+    "top_reason_is_a_message_that_is_present": 83,
+    "top_reason_is_a_message_that_is_missing": 195,
+    "top_reason_agrees_with_training_data": 225,
+    "top_reason_categories": {
+      "normal flow": 197,
+      "orphan block": 30,
+      "duplicate": 30,
+      "recovery path": 21
+    }
+  },
+  "assistant": {
+    "rules": [
+      {
+        "question": "Why was blk_7166844714243102652 flagged?",
+        "chosen_by": "rules",
+        "tools": [
+          "get_record",
+          "reasons",
+          "similar",
+          "timeline"
+        ],
+        "errors": [],
+        "seconds": 0.0
+      },
+      {
+        "question": "Why was blk_-3614467824670602555 flagged?",
+        "chosen_by": "rules",
+        "tools": [
+          "get_record",
+          "reasons",
+          "similar",
+          "timeline"
+        ],
+        "errors": [],
+        "seconds": 0.0
+      },
+      {
+        "question": "Why was blk_6432711689151983459 flagged?",
+        "chosen_by": "rules",
+        "tools": [
+          "get_record",
+          "reasons",
+          "similar",
+          "timeline"
+        ],
+        "errors": [],
+        "seconds": 0.0
+      },
+      {
+        "question": "Why was blk_8893588080172489326 flagged?",
+        "chosen_by": "rules",
+        "tools": [
+          "get_record",
+          "reasons",
+          "similar",
+          "timeline"
+        ],
+        "errors": [],
+        "seconds": 0.0
+      },
+      {
+        "question": "Why was blk_7112907336017723815 flagged?",
+        "chosen_by": "rules",
+        "tools": [
+          "get_record",
+          "reasons",
+          "similar",
+          "timeline"
+        ],
+        "errors": [],
+        "seconds": 0.0
+      },
+      {
+        "question": "Which are the most suspicious blocks?",
+        "chosen_by": "rules",
+        "tools": [
+          "top_anomalies"
+        ],
+        "errors": [],
+        "seconds": 0.0
+      },
+      {
+        "question": "show me the worst anomalies",
+        "chosen_by": "rules",
+        "tools": [
+          "top_anomalies"
+        ],
+        "errors": [],
+        "seconds": 0.0
+      },
+      {
+        "question": "what is the weather today",
+        "chosen_by": "rules",
+        "tools": [],
+        "errors": [],
+        "seconds": 0.0
+      },
+      {
+        "question": "Why was blk_000 flagged?",
+        "chosen_by": "rules",
+        "tools": [
+          "get_record"
+        ],
+        "errors": [
+          "unknown block"
+        ],
+        "seconds": 0.0
+      }
+    ],
+    "language model": [
+      {
+        "question": "Why was blk_7166844714243102652 flagged?",
+        "chosen_by": "language model",
+        "tools": [
+          "get_record",
+          "reasons",
+          "similar",
+          "timeline"
+        ],
+        "errors": [],
+        "seconds": 40.0
+      },
+      {
+        "question": "Why was blk_-3614467824670602555 flagged?",
+        "chosen_by": "language model",
+        "tools": [
+          "get_record",
+          "reasons",
+          "similar",
+          "timeline"
+        ],
+        "errors": [],
+        "seconds": 20.1
+      },
+      {
+        "question": "Why was blk_6432711689151983459 flagged?",
+        "chosen_by": "language model",
+        "tools": [
+          "get_record",
+          "reasons",
+          "similar",
+          "timeline"
+        ],
+        "errors": [],
+        "seconds": 26.9
+      },
+      {
+        "question": "Why was blk_8893588080172489326 flagged?",
+        "chosen_by": "language model",
+        "tools": [
+          "get_record",
+          "reasons",
+          "similar",
+          "timeline"
+        ],
+        "errors": [],
+        "seconds": 26.7
+      },
+      {
+        "question": "Why was blk_7112907336017723815 flagged?",
+        "chosen_by": "language model",
+        "tools": [
+          "get_record",
+          "reasons",
+          "similar",
+          "timeline"
+        ],
+        "errors": [],
+        "seconds": 26.7
+      },
+      {
+        "question": "Which are the most suspicious blocks?",
+        "chosen_by": "language model",
+        "tools": [
+          "top_anomalies"
+        ],
+        "errors": [],
+        "seconds": 7.2
+      },
+      {
+        "question": "show me the worst anomalies",
+        "chosen_by": "language model",
+        "tools": [
+          "top_anomalies"
+        ],
+        "errors": [],
+        "seconds": 7.0
+      },
+      {
+        "question": "what is the weather today",
+        "chosen_by": "language model",
+        "tools": [],
+        "errors": [],
+        "seconds": 3.1
+      },
+      {
+        "question": "Why was blk_000 flagged?",
+        "chosen_by": "language model",
+        "tools": [
+          "get_record"
+        ],
+        "errors": [
+          "unknown block"
+        ],
+        "seconds": 4.6
+      }
+    ]
+  }
+}

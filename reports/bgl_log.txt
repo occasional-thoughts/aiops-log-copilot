@@ -1,0 +1,5 @@
+47,480 windows of 100 lines, 4,803 anomalous (10.1%), 317 templates, 0 unreadable lines
+keyword rule                         precision 0.635 recall 1.000 F1 0.776 AP 0.635  flagged val/test 41.9% / 13.4%
+isolation forest, no duration        precision 0.367 recall 0.308 F1 0.335 AP 0.303  flagged val/test 27.9% / 7.1%
+gradient boosting                    precision 0.750 recall 0.641 F1 0.692 AP 0.754  flagged val/test 16.1% / 7.3%
+sequence model (biggest surprise)    precision 0.092 recall 0.991 F1 0.168 AP 0.154  flagged val/test 74.4% / 91.9%

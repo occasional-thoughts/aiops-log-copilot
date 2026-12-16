@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIOps log copilot</title>
+<style>
+  body { font: 15px/1.5 system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; color: #1b1b1b; }
+  h1 { font-size: 1.4rem; } h2 { font-size: 1.05rem; margin-top: 2rem; }
+  input { width: 100%; padding: .6rem; font-size: 1rem; box-sizing: border-box; }
+  button { margin-top: .5rem; padding: .5rem 1rem; font-size: 1rem; cursor: pointer; }
+  pre { background: #f4f4f4; padding: 1rem; white-space: pre-wrap; border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; } td, th { text-align: left; padding: .3rem .5rem; border-bottom: 1px solid #ddd; }
+  code { cursor: pointer; color: #0b57d0; }
+  .note { color: #555; font-size: .9rem; }
+</style>
+</head>
+<body>
+<h1>AIOps log copilot</h1>
+<p class="note">Real HDFS logs (LogHub). Scores come from a gradient boosting model and a sequence model; the answer is written by code from what the tools return.</p>
+
+<h2>Ask</h2>
+<input id="q" value="Why was blk_ flagged?" aria-label="question">
+<button id="go">Ask</button>
+<label class="note"><input type="checkbox" id="llm" style="width:auto"> let the local language model choose the tools (slower)</label>
+<pre id="answer">Pick a block below, or type a question such as "Why was blk_-123 flagged?".</pre>
+<p class="note" id="by"></p>
+
+<h2>Largest incidents (bursts of alerts on one machine)</h2>
+<table id="incidents"><tr><th>Incident (click to ask about the machine)</th><th>Alerts</th><th>Minutes</th></tr></table>
+
+<h2>Most suspicious blocks in the newest sessions</h2>
+<table id="top"><tr><th>Block (click to ask)</th><th>Probability</th></tr></table>
+
+<script>
+const $ = id => document.getElementById(id);
+async function ask(question) {
+  $("answer").textContent = "Working...";
+  const r = await fetch("/api/ask", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question, use_llm: $("llm").checked})});
+  if (!r.ok) { $("answer").textContent = "Error " + r.status; return; }
+  const d = await r.json();
+  $("answer").textContent = d.answer;
+  $("by").textContent = "Tools called: " + d.trace.map(s => s.tool).join(", ") + ". Next step chosen by: " + d.chosen_by + ".";
+}
+$("go").onclick = () => ask($("q").value);
+$("q").onkeydown = e => { if (e.key === "Enter") ask($("q").value); };
+fetch("/api/incidents?n=8").then(r => r.json()).then(rows => {
+  for (const row of rows) {
+    const tr = document.createElement("tr");
+    const a = document.createElement("td"), b = document.createElement("td"), c = document.createElement("td"), link = document.createElement("code");
+    link.textContent = "incident " + row.id + " on " + row.machine;
+    link.onclick = () => { $("q").value = "What is going on with " + row.machine + "?"; ask($("q").value); };
+    a.appendChild(link); b.textContent = row.alerts; c.textContent = row.minutes; tr.append(a, b, c); $("incidents").appendChild(tr);
+  }
+});
+fetch("/api/anomalies?n=10").then(r => r.json()).then(rows => {
+  for (const row of rows) {
+    const tr = document.createElement("tr");
+    const a = document.createElement("td"), b = document.createElement("td"), c = document.createElement("code");
+    c.textContent = row.block; c.onclick = () => { $("q").value = "Why was " + row.block + " flagged?"; ask($("q").value); };
+    a.appendChild(c); b.textContent = row.probability.toFixed(3); tr.append(a, b); $("top").appendChild(tr);
+  }
+});
+</script>
+</body>
+</html>

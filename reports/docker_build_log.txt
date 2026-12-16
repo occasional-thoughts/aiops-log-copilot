@@ -1,0 +1,151 @@
+DEPRECATED: The legacy builder is deprecated and will be removed in a future release.
+            Install the buildx component to build images with BuildKit:
+            https://docs.docker.com/go/buildx/
+
+Sending build context to Docker daemon  63.27MB
+Step 1/14 : FROM python:3.12-slim
+ ---> 5b5fe805d367
+Step 2/14 : WORKDIR /app
+ ---> Using cache
+ ---> ffb209e7b62d
+Step 3/14 : RUN apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+ ---> Using cache
+ ---> 6328d4929923
+Step 4/14 : COPY requirements-service.txt .
+ ---> ac7133f476fc
+Step 5/14 : RUN pip install --no-cache-dir -r requirements-service.txt
+ ---> Running in 360b5d97a550
+Collecting numpy>=2.0 (from -r requirements-service.txt (line 1))
+  Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (6.6 kB)
+Collecting pandas>=2.2 (from -r requirements-service.txt (line 2))
+  Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl.metadata (16 kB)
+Collecting pyarrow>=19.0 (from -r requirements-service.txt (line 3))
+  Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_aarch64.whl.metadata (3.0 kB)
+Collecting lightgbm==4.6.0 (from -r requirements-service.txt (line 4))
+  Downloading lightgbm-4.6.0-py3-none-manylinux2014_aarch64.whl.metadata (17 kB)
+Collecting scikit-learn>=1.4 (from -r requirements-service.txt (line 5))
+  Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (9.3 kB)
+Collecting fastapi>=0.115 (from -r requirements-service.txt (line 6))
+  Downloading fastapi-0.168.1-py3-none-any.whl.metadata (27 kB)
+Collecting uvicorn>=0.30 (from -r requirements-service.txt (line 7))
+  Downloading uvicorn-0.57.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting pydantic>=2.7 (from -r requirements-service.txt (line 8))
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+Collecting httpx>=0.27 (from -r requirements-service.txt (line 9))
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting scipy>=1.11 (from -r requirements-service.txt (line 10))
+  Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl.metadata (62 kB)
+Collecting python-dateutil>=2.9.0 (from pandas>=2.2->-r requirements-service.txt (line 2))
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting joblib>=1.4.0 (from scikit-learn>=1.4->-r requirements-service.txt (line 5))
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn>=1.4->-r requirements-service.txt (line 5))
+  Downloading narwhals-2.31.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn>=1.4->-r requirements-service.txt (line 5))
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting starlette>=1.6.0 (from fastapi>=0.115->-r requirements-service.txt (line 6))
+  Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting anyio>=4.1.0 (from fastapi>=0.115->-r requirements-service.txt (line 6))
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting typing-extensions>=4.13.0 (from fastapi>=0.115->-r requirements-service.txt (line 6))
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting typing-inspection>=0.4.2 (from fastapi>=0.115->-r requirements-service.txt (line 6))
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting annotated-doc>=0.0.2 (from fastapi>=0.115->-r requirements-service.txt (line 6))
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting opentelemetry-api>=1.44.0 (from fastapi>=0.115->-r requirements-service.txt (line 6))
+  Downloading opentelemetry_api-1.46.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting click>=7.0 (from uvicorn>=0.30->-r requirements-service.txt (line 7))
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting h11>=0.8 (from uvicorn>=0.30->-r requirements-service.txt (line 7))
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting annotated-types>=0.6.0 (from pydantic>=2.7->-r requirements-service.txt (line 8))
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic>=2.7->-r requirements-service.txt (line 8))
+  Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl.metadata (6.6 kB)
+Collecting certifi (from httpx>=0.27->-r requirements-service.txt (line 9))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx>=0.27->-r requirements-service.txt (line 9))
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting idna (from httpx>=0.27->-r requirements-service.txt (line 9))
+  Downloading idna-3.22-py3-none-any.whl.metadata (7.2 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=1.4->-r requirements-service.txt (line 5))
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas>=2.2->-r requirements-service.txt (line 2))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading lightgbm-4.6.0-py3-none-manylinux2014_aarch64.whl (3.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.5/3.5 MB 2.4 MB/s eta 0:00:00
+Downloading numpy-2.5.5-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (15.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 15.3/15.3 MB 2.4 MB/s eta 0:00:00
+Downloading pandas-3.1.2-cp312-cp312-manylinux_2_24_aarch64.manylinux_2_28_aarch64.whl (11.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.5/11.5 MB 2.4 MB/s eta 0:00:00
+Downloading pyarrow-26.0.1-cp312-cp312-manylinux_2_28_aarch64.whl (51.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.8/51.8 MB 2.4 MB/s eta 0:00:00
+Downloading scikit_learn-1.10.0-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 2.4 MB/s eta 0:00:00
+Downloading fastapi-0.168.1-py3-none-any.whl (164 kB)
+Downloading uvicorn-0.57.0-py3-none-any.whl (89 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+Downloading pydantic_core-2.50.5-cp312-cp312-manylinux2014_aarch64.manylinux_2_17_aarch64.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 2.4 MB/s eta 0:00:00
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl (34.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 34.0/34.0 MB 2.4 MB/s eta 0:00:00
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading idna-3.22-py3-none-any.whl (70 kB)
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+Downloading narwhals-2.31.0-py3-none-any.whl (510 kB)
+Downloading opentelemetry_api-1.46.1-py3-none-any.whl (65 kB)
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Installing collected packages: tzdata, typing-extensions, threadpoolctl, pyarrow, numpy, narwhals, idna, h11, cloudpickle, click, certifi, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, python-dateutil, pydantic-core, opentelemetry-api, joblib, httpcore, anyio, starlette, scikit-learn, pydantic, pandas, lightgbm, httpx, fastapi
+Successfully installed annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 cloudpickle-3.1.3 fastapi-0.168.1 h11-0.16.0 httpcore-1.0.9 httpx-0.29.0 idna-3.22 joblib-1.6.0 lightgbm-4.6.0 narwhals-2.31.0 numpy-2.5.5 opentelemetry-api-1.46.1 pandas-3.1.2 pyarrow-26.0.1 pydantic-2.14.4 pydantic-core-2.50.5 python-dateutil-4.0.0 scikit-learn-1.10.0 scipy-1.18.1 starlette-1.10.0 threadpoolctl-3.8.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 uvicorn-0.57.0
+[91mWARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+[0m[91m
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[0m ---> Removed intermediate container 360b5d97a550
+ ---> f197d387dee5
+Step 6/14 : COPY src src
+ ---> cd1b8f904bf9
+Step 7/14 : COPY models/lgbm.txt models/detector.json models/
+ ---> ccbe172d8a5d
+Step 8/14 : COPY data/events.parquet data/meta.json data/scores.parquet data/nodes.parquet data/machines.json data/incidents.json data/
+ ---> 89eb621d99bc
+Step 9/14 : RUN useradd --create-home app
+ ---> Running in b7811032fa57
+ ---> Removed intermediate container b7811032fa57
+ ---> 3ed4aab54db3
+Step 10/14 : USER app
+ ---> Running in feef5b3e36b6
+ ---> Removed intermediate container feef5b3e36b6
+ ---> 9f5d6fc0cea6
+Step 11/14 : ENV PYTHONPATH=src AIOPS_DATA=/app/data OLLAMA_URL=http://host.docker.internal:11434
+ ---> Running in b6a8da6b88ea
+ ---> Removed intermediate container b6a8da6b88ea
+ ---> e8fc83f9092b
+Step 12/14 : EXPOSE 8300
+ ---> Running in 21367b505a80
+ ---> Removed intermediate container 21367b505a80
+ ---> 09895c14cfe2
+Step 13/14 : HEALTHCHECK CMD python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8300/api/health', timeout=30)"
+ ---> Running in f243b7d3e039
+ ---> Removed intermediate container f243b7d3e039
+ ---> 24e64676d1f5
+Step 14/14 : CMD ["uvicorn", "aiops.api:app", "--host", "0.0.0.0", "--port", "8300"]
+ ---> Running in 2457f599d4a5
+ ---> Removed intermediate container 2457f599d4a5
+ ---> 99221f3665fb
+Successfully built 99221f3665fb
+Successfully tagged aiops-log-copilot:local

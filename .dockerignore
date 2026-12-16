@@ -1,0 +1,11 @@
+data/raw
+data/*.parquet
+!data/events.parquet
+!data/scores.parquet
+!data/nodes.parquet
+models/*.pt
+reports
+.git
+__pycache__
+*.pyc
+.pytest_cache

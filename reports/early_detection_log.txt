@@ -1,0 +1,9 @@
+early model: 1,350,743 training rows, early cut-off 0.1613 (validation precision target 95%)
+any-time alerting on test: precision 1.000 recall 0.997 F1 0.999
+by  4 events: recall 0.006, precision 1.000 (10 caught, 0 false alarms at this checkpoint)
+by  8 events: recall 0.090, precision 1.000 (141 caught, 0 false alarms at this checkpoint)
+by 16 events: recall 0.136, precision 1.000 (78 caught, 0 false alarms at this checkpoint)
+by 32 events: recall 0.136, precision 1.000 (0 caught, 0 false alarms at this checkpoint)
+lead time of early alerts (seconds before the session's last event): {'anomalies_caught_before_the_session_ended': 229, 'median': 84.0, 'p90': 2555.0}
+anomalies only catchable at close: 1445; never flagged: 5
+replay: 400,000 lines in 23 s (17,382/s), 2367 alerts, 0 novel-message; 346 fully seen sessions, agreement with the offline rule 1.0000

@@ -1,0 +1,49 @@
+{
+  "normal_training_sessions": 333878,
+  "different_event_orders": 13578,
+  "variants": {
+    "biggest surprise": {
+      "precision": 0.6167979002624672,
+      "recall": 0.9797498511018463,
+      "f1": 0.7570179475379658,
+      "flagged": 2667,
+      "average_precision": 0.9517607164207046,
+      "auc": 0.9989019421351615,
+      "cut": 5.026401519775391,
+      "sessions": 115013,
+      "anomalies": 1679,
+      "validation_average_precision": 0.9594313068805783,
+      "flagged_share_val": 0.03439641080930685,
+      "flagged_share_test": 0.023188683018441392
+    },
+    "average surprise": {
+      "precision": 0.30957446808510636,
+      "recall": 0.8665872543180465,
+      "f1": 0.4561843549145634,
+      "flagged": 4700,
+      "average_precision": 0.8260776112797091,
+      "auc": 0.9745994732420713,
+      "cut": 0.7974879145622253,
+      "sessions": 115013,
+      "anomalies": 1679,
+      "validation_average_precision": 0.7117687599088112,
+      "flagged_share_val": 0.027110214586304037,
+      "flagged_share_test": 0.04086494570179023
+    },
+    "misses outside top 3": {
+      "precision": 0.5065616797900262,
+      "recall": 0.574746873138773,
+      "f1": 0.5385044642857143,
+      "flagged": 1905,
+      "average_precision": 0.3253024548513533,
+      "auc": 0.8461505879310615,
+      "cut": 2.0,
+      "sessions": 115013,
+      "anomalies": 1679,
+      "validation_average_precision": 0.49539472372742926,
+      "flagged_share_val": 0.0218325044343199,
+      "flagged_share_test": 0.016563345013172425
+    }
+  },
+  "chosen_on_validation": "biggest surprise"
+}

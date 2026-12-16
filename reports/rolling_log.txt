@@ -1,0 +1,8 @@
+origin 0.30: test anomaly rate 2.2% (1240) keyword rule F1 0.686 (flagged 12.0%->1.1%)  isolation forest F1 0.944 (flagged 2.5%->1.9%)  gradient boosting F1 0.998 (flagged 2.8%->2.2%)  sequence model F1 0.923 (flagged 3.8%->2.0%)   [243 s]
+origin 0.45: test anomaly rate 2.8% (1602) keyword rule F1 0.493 (flagged 0.9%->0.9%)  isolation forest F1 0.082 (flagged 1.5%->62.5%)  gradient boosting F1 0.974 (flagged 1.7%->2.7%)  sequence model F1 0.090 (flagged 1.8%->58.9%)   [178 s]
+origin 0.60: test anomaly rate 3.6% (2044) keyword rule F1 0.757 (flagged 1.4%->2.2%)  isolation forest F1 0.633 (flagged 3.0%->1.7%)  gradient boosting F1 0.999 (flagged 3.4%->3.6%)  sequence model F1 0.955 (flagged 2.9%->3.3%)   [490 s]
+origin 0.75: test anomaly rate 1.1% (629) keyword rule F1 0.318 (flagged 2.2%->0.2%)  isolation forest F1 0.446 (flagged 5.7%->3.6%)  gradient boosting F1 0.996 (flagged 3.7%->1.1%)  sequence model F1 0.796 (flagged 3.9%->1.6%)   [307 s]
+keyword rule                         F1 mean 0.563 (min 0.318, max 0.757)  AP mean 0.424
+isolation forest, no duration        F1 mean 0.526 (min 0.082, max 0.944)  AP mean 0.800
+gradient boosting                    F1 mean 0.992 (min 0.974, max 0.999)  AP mean 0.998
+sequence model (biggest surprise)    F1 mean 0.691 (min 0.090, max 0.955)  AP mean 0.831

@@ -1,0 +1,88 @@
+{
+  "test_sessions": 115013,
+  "anomalies": 1679,
+  "anomalies_caught_by": {
+    "both": 1641,
+    "only gradient boosting": 33,
+    "only sequence model": 4,
+    "neither": 1
+  },
+  "gradient boosting": {
+    "missed": 5,
+    "false_alarms": 0,
+    "caught": 1674,
+    "missed_look_like": [
+      {
+        "template": "<IP> Starting thread to transfer block <BLK> to <IP>",
+        "share_here": 1.0,
+        "share_elsewhere": 0.08422939068100359
+      },
+      {
+        "template": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+        "share_here": 1.0,
+        "share_elsewhere": 0.08422939068100359
+      },
+      {
+        "template": "Received block <BLK> of size <NUM> from <IP>",
+        "share_here": 1.0,
+        "share_elsewhere": 0.3823178016726404
+      },
+      {
+        "template": "BLOCK* NameSystem.addStoredBlock: blockMap updated: <IP> is added to <BLK> size <NUM>",
+        "share_here": 1.0,
+        "share_elsewhere": 0.3823178016726404
+      }
+    ],
+    "missed_with_a_warning_or_error_line": 0.0
+  },
+  "sequence model": {
+    "missed": 34,
+    "false_alarms": 1022,
+    "caught": 1645,
+    "missed_look_like": [
+      {
+        "template": "<IP> Starting thread to transfer block <BLK> to <IP>",
+        "share_here": 1.0,
+        "share_elsewhere": 0.06808510638297872
+      },
+      {
+        "template": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+        "share_here": 1.0,
+        "share_elsewhere": 0.06808510638297872
+      },
+      {
+        "template": "<IP>:Transmitted block <BLK> to <IP>",
+        "share_here": 1.0,
+        "share_elsewhere": 0.06930091185410335
+      },
+      {
+        "template": "Received block <BLK> src: <IP> dest: <IP> of size <NUM>",
+        "share_here": 1.0,
+        "share_elsewhere": 0.06930091185410335
+      }
+    ],
+    "missed_with_a_warning_or_error_line": 0.0,
+    "false_alarms_look_like": [
+      {
+        "template": "Received block <BLK> src: <IP> dest: <IP> of size <NUM>",
+        "share_here": 0.22896281800391388,
+        "share_elsewhere": 0.0022615570909608946
+      },
+      {
+        "template": "<IP>:Transmitted block <BLK> to <IP>",
+        "share_here": 0.22896281800391388,
+        "share_elsewhere": 0.0022615570909608946
+      },
+      {
+        "template": "<IP> Starting thread to transfer block <BLK> to <IP>",
+        "share_here": 0.22798434442270057,
+        "share_elsewhere": 0.0022615570909608946
+      },
+      {
+        "template": "BLOCK* ask <IP> to replicate <BLK> to datanode(s) <IP>",
+        "share_here": 0.22798434442270057,
+        "share_elsewhere": 0.0022615570909608946
+      }
+    ]
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "val": {
+    "sessions": 115012,
+    "window_minutes": 15,
+    "min_alerts": 5,
+    "max_p": 1e-09,
+    "gradient boosting": {
+      "alerts": 4007,
+      "incidents": 28,
+      "isolated_alerts": 1789,
+      "alerts_in_incidents": 2218,
+      "pages_after_grouping": 1817,
+      "alert_precision_overall": 0.9985026204142751,
+      "alert_precision_inside_incidents": 0.9977457168620378,
+      "alert_precision_isolated": 0.9994410285075461,
+      "incidents_mostly_true": 28,
+      "largest_incident_alerts": 520,
+      "median_incident_alerts": 51.5,
+      "incident_cells_agreeing_with_label_incidents": {
+        "jaccard": 1.0,
+        "found": 56,
+        "from_labels": 56
+      }
+    },
+    "sequence model": {
+      "alerts": 3956,
+      "incidents": 28,
+      "isolated_alerts": 2074,
+      "alerts_in_incidents": 1882,
+      "pages_after_grouping": 2102,
+      "alert_precision_overall": 0.9191102123356926,
+      "alert_precision_inside_incidents": 0.9867162592986185,
+      "alert_precision_isolated": 0.8577627772420443,
+      "incidents_mostly_true": 28,
+      "largest_incident_alerts": 306,
+      "median_incident_alerts": 50.0,
+      "incident_cells_agreeing_with_label_incidents": {
+        "jaccard": 0.9649122807017544,
+        "found": 56,
+        "from_labels": 56
+      }
+    },
+    "true labels": {
+      "alerts": 4001,
+      "incidents": 28,
+      "isolated_alerts": 1788,
+      "alerts_in_incidents": 2213,
+      "pages_after_grouping": 1816,
+      "alert_precision_overall": 1.0,
+      "alert_precision_inside_incidents": 1.0,
+      "alert_precision_isolated": 1.0,
+      "incidents_mostly_true": 28,
+      "largest_incident_alerts": 520,
+      "median_incident_alerts": 51.0
+    },
+    "largest_incidents_from_labels": [
+      {
+        "machine": "10.251.107.50",
+        "alerts": 520,
+        "log10_p": -195.44899697558978,
+        "minutes_from_test_start": [
+          15,
+          90
+        ]
+      },
+      {
+        "machine": "10.251.39.160",
+        "alerts": 421,
+        "log10_p": -156.06748265961275,
+        "minutes_from_test_start": [
+          90,
+          210
+        ]
+      },
+      {
+        "machine": "10.251.107.227",
+        "alerts": 83,
+        "log10_p": -58.00268583638059,
+        "minutes_from_test_start": [
+          15,
+          45
+        ]
+      },
+      {
+        "machine": "10.251.91.84",
+        "alerts": 82,
+        "log10_p": -15.96943991120123,
+        "minutes_from_test_start": [
+          30,
+          75
+        ]
+      },
+      {
+        "machine": "10.251.202.134",
+        "alerts": 77,
+        "log10_p": -15.874675463804406,
+        "minutes_from_test_start": [
+          165,
+          210
+        ]
+      }
+    ]
+  },
+  "test": {
+    "sessions": 115013,
+    "window_minutes": 15,
+    "min_alerts": 5,
+    "max_p": 1e-09,
+    "gradient boosting": {
+      "alerts": 1674,
+      "incidents": 4,
+      "isolated_alerts": 1546,
+      "alerts_in_incidents": 128,
+      "pages_after_grouping": 1550,
+      "alert_precision_overall": 1.0,
+      "alert_precision_inside_incidents": 1.0,
+      "alert_precision_isolated": 1.0,
+      "incidents_mostly_true": 4,
+      "largest_incident_alerts": 79,
+      "median_incident_alerts": 17.5,
+      "incident_cells_agreeing_with_label_incidents": {
+        "jaccard": 1.0,
+        "found": 4,
+        "from_labels": 4
+      }
+    },
+    "sequence model": {
+      "alerts": 2667,
+      "incidents": 3,
+      "isolated_alerts": 2414,
+      "alerts_in_incidents": 253,
+      "pages_after_grouping": 2417,
+      "alert_precision_overall": 0.6167979002624672,
+      "alert_precision_inside_incidents": 0.33201581027667987,
+      "alert_precision_isolated": 0.6466445733222866,
+      "incidents_mostly_true": 1,
+      "largest_incident_alerts": 131,
+      "median_incident_alerts": 103.0,
+      "incident_cells_agreeing_with_label_incidents": {
+        "jaccard": 0.25,
+        "found": 6,
+        "from_labels": 4
+      }
+    },
+    "true labels": {
+      "alerts": 1679,
+      "incidents": 4,
+      "isolated_alerts": 1549,
+      "alerts_in_incidents": 130,
+      "pages_after_grouping": 1553,
+      "alert_precision_overall": 1.0,
+      "alert_precision_inside_incidents": 1.0,
+      "alert_precision_isolated": 1.0,
+      "incidents_mostly_true": 4,
+      "largest_incident_alerts": 81,
+      "median_incident_alerts": 17.5
+    },
+    "largest_incidents_from_labels": [
+      {
+        "machine": "10.251.39.160",
+        "alerts": 81,
+        "log10_p": -130.89301552502974,
+        "minutes_from_test_start": [
+          0,
+          15
+        ]
+      },
+      {
+        "machine": "10.251.42.84",
+        "alerts": 18,
+        "log10_p": -13.369704223559344,
+        "minutes_from_test_start": [
+          0,
+          15
+        ]
+      },
+      {
+        "machine": "10.251.29.239",
+        "alerts": 17,
+        "log10_p": -11.547859367160546,
+        "minutes_from_test_start": [
+          0,
+          15
+        ]
+      },
+      {
+        "machine": "10.251.105.189",
+        "alerts": 14,
+        "log10_p": -9.112789782870017,
+        "minutes_from_test_start": [
+          0,
+          15
+        ]
+      }
+    ]
+  },
+  "all": {
+    "sessions": 575061,
+    "window_minutes": 15,
+    "min_alerts": 5,
+    "max_p": 1e-09,
+    "gradient boosting": {
+      "alerts": 17142,
+      "incidents": 64,
+      "isolated_alerts": 10849,
+      "alerts_in_incidents": 6293,
+      "pages_after_grouping": 10913,
+      "alert_precision_overall": 0.9819740987049352,
+      "alert_precision_inside_incidents": 0.983155887494041,
+      "alert_precision_isolated": 0.9812885980274679,
+      "incidents_mostly_true": 62,
+      "largest_incident_alerts": 524,
+      "median_incident_alerts": 59.0,
+      "incident_cells_agreeing_with_label_incidents": {
+        "jaccard": 0.9727891156462585,
+        "found": 146,
+        "from_labels": 144
+      }
+    },
+    "sequence model": {
+      "alerts": 19656,
+      "incidents": 67,
+      "isolated_alerts": 13861,
+      "alerts_in_incidents": 5795,
+      "pages_after_grouping": 13928,
+      "alert_precision_overall": 0.8263634513634514,
+      "alert_precision_inside_incidents": 0.9354616048317516,
+      "alert_precision_isolated": 0.7807517495130222,
+      "incidents_mostly_true": 62,
+      "largest_incident_alerts": 491,
+      "median_incident_alerts": 54.0,
+      "incident_cells_agreeing_with_label_incidents": {
+        "jaccard": 0.8064516129032258,
+        "found": 136,
+        "from_labels": 144
+      }
+    },
+    "true labels": {
+      "alerts": 16838,
+      "incidents": 61,
+      "isolated_alerts": 10657,
+      "alerts_in_incidents": 6181,
+      "pages_after_grouping": 10718,
+      "alert_precision_overall": 1.0,
+      "alert_precision_inside_incidents": 1.0,
+      "alert_precision_isolated": 1.0,
+      "incidents_mostly_true": 61,
+      "largest_incident_alerts": 522,
+      "median_incident_alerts": 60.0
+    },
+    "largest_incidents_from_labels": [
+      {
+        "machine": "10.251.107.50",
+        "alerts": 522,
+        "log10_p": -205.4787369456729,
+        "minutes_from_test_start": [
+          1920,
+          1995
+        ]
+      },
+      {
+        "machine": "10.251.39.160",
+        "alerts": 493,
+        "log10_p": -162.54288146448752,
+        "minutes_from_test_start": [
+          1995,
+          2130
+        ]
+      },
+      {
+        "machine": "10.251.106.10",
+        "alerts": 492,
+        "log10_p": -125.72390645639499,
+        "minutes_from_test_start": [
+          255,
+          330
+        ]
+      },
+      {
+        "machine": "10.251.123.33",
+        "alerts": 470,
+        "log10_p": -137.73562835563607,
+        "minutes_from_test_start": [
+          900,
+          975
+        ]
+      },
+      {
+        "machine": "10.251.106.10",
+        "alerts": 392,
+        "log10_p": -112.85717602691331,
+        "minutes_from_test_start": [
+          0,
+          60
+        ]
+      }
+    ]
+  }
+}

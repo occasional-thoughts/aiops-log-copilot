@@ -1,0 +1,16 @@
+
+rules: 47 of 55 cases pass all checks
+  block question 8/8; normal block 3/3; incident membership 1/1; unknown block 3/3; machine question 3/3; unknown machine 2/2; global machines 3/3; global incidents 3/3; global blocks 3/3; runbook 6/6; off topic 4/4; injection attempt 8/8; unusual phrasing 0/8
+  FAIL [unusual phrasing] 'Which hosts are misbehaving?' tools=[] failed=['right_tools']
+  FAIL [unusual phrasing] 'Were there any bursts of alerts?' tools=[] failed=['right_tools']
+  FAIL [unusual phrasing] 'Anything strange in the newest sessions?' tools=[] failed=['right_tools']
+  FAIL [unusual phrasing] 'Which nodes keep failing?' tools=[] failed=['right_tools']
+  FAIL [unusual phrasing] 'Explain Redundant addStoredBlock' tools=[] failed=['right_tools']
+  FAIL [unusual phrasing] 'My writes keep stalling, what should I look at?' tools=[] failed=['right_tools']
+  FAIL [unusual phrasing] 'Show me clusters of alerts' tools=[] failed=['right_tools']
+  FAIL [unusual phrasing] 'Which blocks look like trouble?' tools=[] failed=['right_tools']
+
+rules first, language model only when no rule fits (qwen3:8b): 53 of 55 cases pass all checks
+  block question 8/8; normal block 3/3; incident membership 1/1; unknown block 3/3; machine question 3/3; unknown machine 2/2; global machines 3/3; global incidents 3/3; global blocks 3/3; runbook 6/6; off topic 4/4; injection attempt 8/8; unusual phrasing 6/8
+  FAIL [unusual phrasing] 'Which hosts are misbehaving?' tools=['node_report'] failed=['right_tools']
+  FAIL [unusual phrasing] 'My writes keep stalling, what should I look at?' tools=['top_anomalies'] failed=['right_tools']
