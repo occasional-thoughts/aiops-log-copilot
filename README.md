@@ -39,7 +39,7 @@ How to read it:
 
 ## Machines and incidents
 
-- Anomalies concentrate on a few machines (`scripts/node_rca.py`): 6 of 202 machines beat a permutation null that allows for checking all of them, with alert rates up to 6.0 times the overall rate.
+- Anomalies concentrate on a few machines (`scripts/node_rca.py`): 6 of 203 machines beat a permutation null that allows for checking all of them, with alert rates up to 6.0 times the overall rate.
 - That concentration is episodic, not permanent: the ranking of machines in the oldest 60% of the log has rank correlation -0.04 with the newest 20%. Each flagged machine has bursts (one machine was 91% anomalous in one hour and quiet otherwise).
 - So an incident is defined as a burst: a machine plus a 15-minute window where alerts exceed chance (`src/aiops/incidents.py`, fixed settings, no tuning). Results are mixed (`reports/incident_eval.json`): in the busy validation period 28 incidents hold 55% of alerts and the incident members of the sequence model's alerts are 99% true against 86% for isolated alerts. In the calm test period only 4 incidents hold 8% of alerts, and the sequence model's 3 test incidents are mostly false alarms (33% true), which shows its false alarms are systematic, not random noise.
 - There is no ground truth for which machine was faulty. These are leads, not causes.
