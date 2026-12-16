@@ -72,3 +72,5 @@ Goal: close the gaps found in the rating (inflated supervised score, one split, 
 - [x] Final README and study guide updated with round-2 results (memory note below)
 - [x] Second dataset (BGL) through the same pipeline (approved download; results weak for the unsupervised models, see README)
 - [x] Docker build and run
+
+- [x] Pushed to a private GitHub repo (16 Dec 2026, approved); CI green: 104 passed, 1 skipped

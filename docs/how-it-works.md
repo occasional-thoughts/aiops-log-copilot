@@ -93,7 +93,7 @@ What would you do on a new system? Use the LSTM idea, since it needs only normal
 
 Did it work on a second dataset? Not well. On BGL (supercomputer log, 100-line windows) the LSTM is no better than flagging every window (F1 0.17), the isolation forest scores 0.34, gradient boosting 0.69, and a keyword rule on severity 0.78. HDFS sessions are tidy and the anomalies are unusual sequences. BGL alerts are often single lines and windows cut them arbitrarily. I did not tune it after seeing this. The reader needed three fixes that only real data exposed (32-bit ids, rare-message folding, empty-message lines).
 
-What is not done? CI has never run on GitHub and nothing has been pushed. The Docker image is built and the approval flow was tested inside it.
+What is not done? CI runs on GitHub but only the tests that need no data (104 passed, 1 skipped); the experiments are not rerun there. The Docker image is built and the approval flow was tested inside it.
 
 ## Words to know
 

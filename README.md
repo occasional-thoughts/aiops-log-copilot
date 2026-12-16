@@ -106,4 +106,4 @@ API: `/api/health`, `/api/blocks/{id}`, `/api/blocks/{id}/explain`, `/api/anomal
 - Explanations show what moved the model's score. Runbook notes are generic.
 - The assistant answers only about named blocks and machines, and its tool plans are fixed.
 - Nothing here works on another system without retraining, and the BGL run shows the unsupervised models can fail outright on one.
-- Not done: CI never run on GitHub, no push.
+- CI on GitHub runs only the tests that do not need the downloaded data (104 passed, 1 skipped); it does not rerun the experiments.
