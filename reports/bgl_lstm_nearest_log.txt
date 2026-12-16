@@ -1,0 +1,4 @@
+nearest-seen seed 0: val AUC 0.618 AP 0.197 | test F1 0.261 P 0.216 R 0.329 AUC 0.577 flagged 12.9%
+nearest-seen seed 1: val AUC 0.617 AP 0.162 | test F1 0.242 P 0.141 R 0.841 AUC 0.573 flagged 50.5%
+nearest-seen seed 2: val AUC 0.709 AP 0.243 | test F1 0.373 P 0.238 R 0.862 AUC 0.799 flagged 30.8%
+{'val_auc': 0.648, 'val_ap': 0.201, 'test_f1': 0.292, 'test_auc': 0.649, 'test_ap': 0.189, 'flagged_share_test': 0.314}

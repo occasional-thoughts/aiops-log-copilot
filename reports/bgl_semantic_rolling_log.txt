@@ -1,0 +1,8 @@
+origin 0.20 test anomaly rate 0.009  existing F1 0.411  with words F1 0.208
+origin 0.30 test anomaly rate 0.008  existing F1 0.341  with words F1 0.548
+origin 0.45 test anomaly rate 0.070  existing F1 0.441  with words F1 0.569
+origin 0.52 test anomaly rate 0.178  existing F1 0.310  with words F1 0.686
+origin 0.60 test anomaly rate 0.132  existing F1 0.425  with words F1 0.893
+origin 0.68 test anomaly rate 0.013  existing F1 0.750  with words F1 0.779
+origin 0.75 test anomaly rate 0.103  existing F1 0.510  with words F1 0.923
+{'existing features': {'f1_mean': 0.4555075774133321, 'f1_min': 0.3101391650099403, 'origins': 7}, 'with words': {'f1_mean': 0.6581143573684439, 'f1_min': 0.20833333333333331, 'origins': 7}}

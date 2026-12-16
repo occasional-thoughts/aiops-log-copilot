@@ -1,0 +1,7 @@
+47,480 windows, 317 templates, 512 words
+A gradient boosting (existing)       P 0.750 R 0.641 F1 0.692 [0.669, 0.716] AP 0.754 AUC 0.981 false-alarm 0.020
+B gradient boosting + words          P 0.855 R 0.935 F1 0.893 [0.879, 0.909] AP 0.910 AUC 0.992 false-alarm 0.015
+C gradient boosting, words only      P 0.876 R 0.826 F1 0.851 [0.830, 0.868] AP 0.874 AUC 0.985 false-alarm 0.011
+D isolation forest (existing)        P 0.367 R 0.308 F1 0.335 [0.306, 0.365] AP 0.303 AUC 0.858 false-alarm 0.049
+E isolation forest + word SVD        P 0.131 R 1.000 F1 0.232 [0.220, 0.247] AP 0.314 AUC 0.837 false-alarm 0.615
+F isolation forest, word SVD only    P 0.333 R 0.707 F1 0.453 [0.431, 0.479] AP 0.251 AUC 0.782 false-alarm 0.131

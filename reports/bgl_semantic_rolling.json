@@ -1,0 +1,135 @@
+{
+  "rows": [
+    {
+      "origin": 0.2,
+      "test_anomaly_rate": 0.008845829823083403,
+      "train_anomaly_rate": 0.2814869418702612,
+      "existing features": {
+        "f1": 0.410958904109589,
+        "precision": 0.4838709677419355,
+        "recall": 0.35714285714285715,
+        "average_precision": 0.566683722492372
+      },
+      "with words": {
+        "f1": 0.20833333333333331,
+        "precision": 0.8333333333333334,
+        "recall": 0.11904761904761904,
+        "average_precision": 0.6122406732611761
+      }
+    },
+    {
+      "origin": 0.3,
+      "test_anomaly_rate": 0.008003369839932602,
+      "train_anomaly_rate": 0.19053636618927267,
+      "existing features": {
+        "f1": 0.34108527131782945,
+        "precision": 0.24175824175824176,
+        "recall": 0.5789473684210527,
+        "average_precision": 0.5324613380305337
+      },
+      "with words": {
+        "f1": 0.548148148148148,
+        "precision": 0.38144329896907214,
+        "recall": 0.9736842105263158,
+        "average_precision": 0.5991994764961937
+      }
+    },
+    {
+      "origin": 0.45,
+      "test_anomaly_rate": 0.06992417860151642,
+      "train_anomaly_rate": 0.13001965739960686,
+      "existing features": {
+        "f1": 0.44081632653061226,
+        "precision": 0.6835443037974683,
+        "recall": 0.3253012048192771,
+        "average_precision": 0.5115997901689437
+      },
+      "with words": {
+        "f1": 0.5689655172413793,
+        "precision": 1.0,
+        "recall": 0.39759036144578314,
+        "average_precision": 0.8369177871613197
+      }
+    },
+    {
+      "origin": 0.52,
+      "test_anomaly_rate": 0.17754844144903117,
+      "train_anomaly_rate": 0.11499048159099194,
+      "existing features": {
+        "f1": 0.3101391650099403,
+        "precision": 0.9570552147239264,
+        "recall": 0.18505338078291814,
+        "average_precision": 0.6992948741666632
+      },
+      "with words": {
+        "f1": 0.6857983811626196,
+        "precision": 0.9031007751937985,
+        "recall": 0.5527876631079478,
+        "average_precision": 0.9387025599625819
+      }
+    },
+    {
+      "origin": 0.6,
+      "test_anomaly_rate": 0.13205560235888794,
+      "train_anomaly_rate": 0.10021763549564729,
+      "existing features": {
+        "f1": 0.42522889114954227,
+        "precision": 0.27002583979328165,
+        "recall": 1.0,
+        "average_precision": 0.5250960420762459
+      },
+      "with words": {
+        "f1": 0.8933852140077821,
+        "precision": 0.8723404255319149,
+        "recall": 0.9154704944178629,
+        "average_precision": 0.9186016048366588
+      }
+    },
+    {
+      "origin": 0.68,
+      "test_anomaly_rate": 0.013058129738837404,
+      "train_anomaly_rate": 0.10100353094220405,
+      "existing features": {
+        "f1": 0.75,
+        "precision": 0.84,
+        "recall": 0.6774193548387096,
+        "average_precision": 0.8532753239448763
+      },
+      "with words": {
+        "f1": 0.7787610619469026,
+        "precision": 0.8627450980392157,
+        "recall": 0.7096774193548387,
+        "average_precision": 0.9242231346038576
+      }
+    },
+    {
+      "origin": 0.75,
+      "test_anomaly_rate": 0.10341196293176075,
+      "train_anomaly_rate": 0.10839651783206965,
+      "existing features": {
+        "f1": 0.5103244837758112,
+        "precision": 0.9251336898395722,
+        "recall": 0.35234215885947046,
+        "average_precision": 0.9138364918374169
+      },
+      "with words": {
+        "f1": 0.9234088457389428,
+        "precision": 0.981651376146789,
+        "recall": 0.8716904276985743,
+        "average_precision": 0.9798161903064941
+      }
+    }
+  ],
+  "summary": {
+    "existing features": {
+      "f1_mean": 0.4555075774133321,
+      "f1_min": 0.3101391650099403,
+      "origins": 7
+    },
+    "with words": {
+      "f1_mean": 0.6581143573684439,
+      "f1_min": 0.20833333333333331,
+      "origins": 7
+    }
+  }
+}

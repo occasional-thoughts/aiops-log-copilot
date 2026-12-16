@@ -14,6 +14,7 @@ from array import array
 
 import numpy as np
 import pandas as pd
+from scipy import sparse
 
 from aiops.parse import LEVELS
 
@@ -77,3 +78,58 @@ def read_log(lines, window: int = 100, min_count: int = 100):
     events = pd.DataFrame({"block": np.frombuffer(block, dtype=np.int32), "time": np.frombuffer(time, dtype=np.float64),
                            "event": remap[raw].astype(np.int32), "level": np.frombuffer(level, dtype=np.int8)})
     return events, [f"window_{i}" for i in range(len(label_of))], templates, np.array(label_of), skipped
+
+
+WORD = re.compile(r"<[a-z]+>|[a-z]+")
+
+
+def read_words(lines, window: int = 100, min_lines: int = 200):
+    """(counts, vocabulary): a sparse (windows x words) table of how often each word appears in each window's messages.
+
+    This is the "semantic" view argued for by LogRobust (Zhang et al., FSE 2019) and by Le and Zhang (ICSE 2022): two
+    different messages that share words ("instruction cache parity error corrected", "data cache parity error
+    corrected") look alike, and a message never seen before still shares words with ones that were. Template ids cannot
+    do that, which is why `read_log` has to fold rare messages into one `RARE` slot. Windows match `read_log`'s: the
+    same lines are skipped and window i is lines i*window .. (i+1)*window of the readable ones. Words are the
+    lower-cased alphabetic tokens of the masked message plus the mask placeholders; a word must occur on at least
+    `min_lines` lines of the whole log (label-free, like the RARE rule, but it does look at the test period's text).
+    """
+    message_id: dict[str, int] = {}
+    per_line = array("i")
+    for line in lines:
+        found = LINE.match(line.rstrip("\n"))
+        if not found:
+            continue
+        per_line.append(message_id.setdefault(mask(found.groups()[-1] or ""), len(message_id)))
+    messages = np.frombuffer(per_line, dtype=np.int32)
+    n_messages = len(message_id)
+    word_id: dict[str, int] = {}
+    rows, cols = [], []
+    for text, m in message_id.items():
+        for w in set(WORD.findall(text.lower())):
+            rows.append(m)
+            cols.append(word_id.setdefault(w, len(word_id)))
+    by_message = sparse.csr_matrix((np.ones(len(rows), dtype=np.float32), (rows, cols)), shape=(n_messages, len(word_id)))
+    windows = np.arange(len(messages)) // window
+    line_counts = sparse.csr_matrix((np.ones(len(messages), dtype=np.float32), (windows, messages)),
+                                    shape=(windows[-1] + 1, n_messages))
+    counts = (line_counts @ by_message).tocsc()
+    lines_with_word = np.asarray(sparse.csr_matrix((np.ones(len(messages), dtype=np.float32), (np.arange(len(messages)), messages)),
+                                                   shape=(len(messages), n_messages)).sum(axis=0)).ravel() @ by_message
+    keep = np.flatnonzero(np.asarray(lines_with_word).ravel() >= min_lines)
+    names = sorted(word_id, key=word_id.get)
+    return counts[:, keep].tocsr(), [names[i] for i in keep]
+
+
+def template_words(templates: list[str], vocabulary: list[str]) -> np.ndarray:
+    """(templates x vocabulary) word counts of each template's text, for `sequence.NextEvent(words=...)`. The shared
+    `RARE` template has no single text, so its row is empty and it keeps only its id embedding."""
+    column = {w: i for i, w in enumerate(vocabulary)}
+    table = np.zeros((len(templates), len(vocabulary)), dtype=np.float32)
+    for row, text in enumerate(templates):
+        if text == RARE:
+            continue
+        for w in WORD.findall(text.lower()):
+            if w in column:
+                table[row, column[w]] += 1
+    return np.log1p(table)

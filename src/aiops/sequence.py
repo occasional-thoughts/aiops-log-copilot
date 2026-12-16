@@ -19,16 +19,29 @@ IGNORE = -100
 
 
 class NextEvent(nn.Module):
-    def __init__(self, events: int, width: int = 64, layers: int = 2):
+    def __init__(self, events: int, width: int = 64, layers: int = 2, words: torch.Tensor | None = None):
+        """`words` (events x vocabulary, optional) gives each message its word counts. When set, a message's input vector is
+        its learned id embedding plus a learned projection of its words, so messages that share words start out alike and
+        a message that was rare in training still borrows from related ones (the idea in LogRobust and in Le and Zhang 2022)."""
         super().__init__()
         self.events = events
         self.pad = events + 2                       # tokens: events, then START, END, PAD
         self.embed = nn.Embedding(events + 3, width, padding_idx=self.pad)
+        if words is not None:
+            table = torch.zeros(events + 3, words.shape[1])
+            table[:events] = words
+            self.register_buffer("words", table)
+            self.project = nn.Linear(words.shape[1], width, bias=False)
+        else:
+            self.words = None
         self.lstm = nn.LSTM(width, width * 2, num_layers=layers, batch_first=True, dropout=0.1)
         self.head = nn.Linear(width * 2, events + 2)      # the next event, or END
 
     def forward(self, tokens: torch.Tensor) -> torch.Tensor:
-        hidden, _ = self.lstm(self.embed(tokens))
+        inputs = self.embed(tokens)
+        if self.words is not None:
+            inputs = inputs + self.project(self.words[tokens])
+        hidden, _ = self.lstm(inputs)
         return self.head(hidden)
 
 
@@ -59,11 +72,12 @@ def loss_of(net: NextEvent, x: torch.Tensor, y: torch.Tensor) -> torch.Tensor:
     return F.cross_entropy(logits.reshape(-1, logits.shape[-1]), y.reshape(-1), ignore_index=IGNORE)
 
 
-def fit(train, val, events: int, epochs: int = 12, batch: int = 1024, patience: int = 2, log=print) -> NextEvent:
+def fit(train, val, events: int, epochs: int = 12, batch: int = 1024, patience: int = 2, log=print,
+        words: torch.Tensor | None = None, seed: int = SEED) -> NextEvent:
     """Train on `train` = (x, y). Stop when the loss on `val` has not improved for `patience` epochs."""
-    torch.manual_seed(SEED)
+    torch.manual_seed(seed)
     dev = device()
-    net = NextEvent(events).to(dev)
+    net = NextEvent(events, words=words).to(dev)
     optimiser = torch.optim.AdamW(net.parameters(), lr=2e-3, weight_decay=1e-4)
     (xt, yt), (xv, yv) = train, val
     best, state, waited = float("inf"), None, 0

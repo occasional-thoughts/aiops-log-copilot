@@ -76,3 +76,12 @@ Goal: close the gaps found in the rating (inflated supervised score, one split, 
 - [x] Pushed to a private GitHub repo (16 Dec 2026, approved); CI green: 104 passed, 1 skipped
 
 - [x] Failure fixes (16 Dec 2026): BGL LSTM truncation bug fixed (F1 0.17 to 0.25, still weak); self-adjusting cut-off tried and not adopted (held-out origins show no gain); isolation forest on a 12-hour training window helps unevenly (mean F1 0.54 to 0.63). 111 tests.
+
+## Phase 13: fixes from the literature (16 Dec 2026)
+- [x] Read Le and Zhang (ICSE 2022) and LogRobust (FSE 2019) against this project's BGL results
+- [x] Word-count features for BGL (`bgl.read_words`, `scripts/bgl_semantic.py`): gradient boosting F1 0.692 to 0.893 on the standard split; better at 6 of 7 rolling origins, worse at 1 (`scripts/bgl_semantic_rolling.py`)
+- [x] Isolation forest with the same features: no benefit, reported
+- [x] Test for the word reader (`tests/test_bgl.py`)
+- [x] LSTM on BGL, three seeds: unstable (F1 0.17 to 0.38); word input and nearest-seen-template repairs tried, neither reliable (`scripts/bgl_lstm_study.py`, `scripts/bgl_lstm_nearest.py`)
+- [x] HDFS LSTM three seeds: F1 0.81 to 0.89, AUC 0.999 (`scripts/hdfs_seed_check.py`)
+- [ ] Not done: node-grouped sessions

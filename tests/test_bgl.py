@@ -78,3 +78,18 @@ def test_a_line_with_an_empty_message_is_read_not_skipped():
     line = "KERNDTLB 1120866514 2005.07.08 R02-M1-N8-C:J13-U01 2005-07-08-16.48.34.004234 R02-M1-N8-C:J13-U01 RAS KERNEL FATAL\n"
     events, blocks, templates, labels, skipped = bgl.read_log([line], window=10, min_count=1)
     assert skipped == 0 and len(events) == 1 and labels.tolist() == [1]
+
+
+def test_word_table_lines_up_with_the_windows_and_shares_words_across_messages():
+    lines = [f"- {1117838570 + i} 2005.06.03 R02-M1-N0-C:J12-U11 2005-06-03-15.42.50.{i:06d} R02-M1-N0-C:J12-U11 RAS KERNEL INFO {m}\n"
+             for i, m in enumerate(["instruction cache parity error corrected"] * 6 + ["data cache parity error corrected"] * 6 + ["this is not parsed"] * 0)]
+    lines.insert(3, "not a log line\n")
+    _, blocks, _, _, skipped = bgl.read_log(lines, window=4, min_count=1)
+    words, vocabulary = bgl.read_words(lines, window=4, min_lines=2)
+    assert skipped == 1 and words.shape[0] == len(blocks) == 3
+    for shared in ("cache", "parity", "error", "corrected"):
+        assert shared in vocabulary
+    col = vocabulary.index
+    assert words[0, col("instruction")] == 4 and words[2, col("data")] == 4 and words[0, col("data")] == 0
+    assert words[1, col("instruction")] == 2 and words[1, col("data")] == 2      # window 1 holds two of each kind
+    assert words[:, col("cache")].sum() == 12

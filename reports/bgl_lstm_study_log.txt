@@ -1,0 +1,24 @@
+ids only (existing)    seed 0: val AUC 0.611 AP 0.197 | test F1 0.170 P 0.093 R 0.998 AUC 0.794 flagged 91.1%
+ids only (existing)    seed 1: val AUC 0.530 AP 0.141 | test F1 0.168 P 0.092 R 1.000 AUC 0.644 flagged 92.4%
+ids only (existing)    seed 2: val AUC 0.712 AP 0.380 | test F1 0.383 P 0.388 R 0.378 AUC 0.902 flagged 8.3%
+ids + words            seed 0: val AUC 0.652 AP 0.227 | test F1 0.386 P 0.262 R 0.731 AUC 0.765 flagged 23.7%
+ids + words            seed 1: val AUC 0.592 AP 0.150 | test F1 0.170 P 0.093 R 0.999 AUC 0.534 flagged 91.5%
+ids + words            seed 2: val AUC 0.725 AP 0.302 | test F1 0.328 P 0.265 R 0.432 AUC 0.717 flagged 13.8%
+{
+  "test_windows": 9496,
+  "share_with_a_template_absent_from_train": 0.8438289806234204,
+  "with an absent template": {
+    "windows": 8013,
+    "flagged_share": 1.0,
+    "anomaly_rate": 0.08935479845251466,
+    "f1": 0.16405086493298202
+  },
+  "without": {
+    "windows": 1483,
+    "flagged_share": 0.428186109238031,
+    "anomaly_rate": 0.060687795010114634,
+    "f1": 0.24275862068965517
+  }
+}
+ids only (existing) {'val_auc': 0.618, 'val_ap': 0.239, 'test_f1': 0.24, 'test_auc': 0.78, 'test_ap': 0.244, 'flagged_share_test': 0.639}
+ids + words {'val_auc': 0.656, 'val_ap': 0.226, 'test_f1': 0.295, 'test_auc': 0.672, 'test_ap': 0.177, 'flagged_share_test': 0.43}

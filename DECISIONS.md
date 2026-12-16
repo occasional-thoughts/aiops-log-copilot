@@ -31,3 +31,16 @@
 - Drift: a self-adjusting cut-off (src/aiops/recalibrate.py) was tried in three designs, each made after the previous one failed on the same four folds (hourly: too slow; 10-minute: suppresses real bursts; gated: does not separate drift from bursts). A fourth setting that looked best on those folds did nothing on three new origins. Not adopted; the module stays as a documented experiment. The gradient-boosting control was hurt by it, so it would only ever have applied to unsupervised models.
 - Isolation forest trained on the last 12 hours only (window fixed before scoring) improved mean F1 from 0.54 to 0.63 over seven origins, with one clear loss. Not wired into the service, which deploys gradient boosting. One random seed per origin.
 - Not changed because they are limits of the data rather than bugs: early detection reaching only 13.6% of anomalies, incident grouping barely helping in the calm period, and the two assistant misses.
+
+## BGL word features from the literature (16 Dec 2026)
+- Why: Le and Zhang (ICSE 2022) and LogRobust (FSE 2019) say models keyed on template ids treat unseen messages as anomalies and that word-level (semantic) input holds up on time-ordered BGL. My LSTM and gradient boosting showed the same weakness.
+- Chosen before scoring: gradient boosting with a window-by-word count table (512 words, at least 200 lines) next to the template counts, against the existing gradient boosting; isolation forest with 30 SVD directions of the same table against the existing forest; words-only versions as controls. Test scored once.
+- Result: gradient boosting F1 0.692 to 0.893 (intervals 0.669 to 0.716 and 0.879 to 0.909); rolling origins: better at 6 of 7 (mean 0.456 to 0.658), worse at origin 0.20 (0.411 to 0.208). Isolation forest did not benefit.
+- Not adopted into the service: the service reads HDFS, where template ids are already close to a complete description (54 templates). This lives in the BGL path only.
+- Not tried: word input to the LSTM, node-based grouping (it changes the unit being scored).
+
+## BGL LSTM and seeds (16 Dec 2026)
+- Found by running three seeds: BGL LSTM test F1 0.17, 0.17, 0.38 for identical code. Earlier BGL LSTM numbers were single runs, so the claim that the read-length fix improved it is withdrawn (the fix itself stays, it removed a real bug).
+- Diagnosis from the literature confirmed: 84% of test windows hold a template unseen in training.
+- Tried and not adopted: word inputs to the LSTM; mapping unseen templates to the most similar seen one (LogAnomaly's idea). Neither beat the seed spread.
+- HDFS LSTM across seeds: F1 0.890, 0.823, 0.812, AUC 0.999 each. The reported 0.757 (seed 42) is at the low end, so it stays as the headline rather than being replaced by the best seed.
