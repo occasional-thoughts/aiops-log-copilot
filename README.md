@@ -2,7 +2,7 @@
 
 Detects anomalous sessions in real system logs, explains them, groups alerts into incidents that point at a machine, watches for drift, proposes (never executes) remediation behind an approval gate, and answers questions through a grounded, tool-calling assistant. Built as a project for an ML and Agentic AI internship on autonomous IT operations.
 
-Status: code complete, 105 tests passing, every number below comes from a file in `reports/`. Not done: the Docker image was never built, BGL (a second dataset) has not been downloaded, and nothing has been pushed anywhere.
+Status: code complete, 111 tests passing, every number below comes from a file in `reports/`. The Docker image has been built and run, CI runs on GitHub (the tests that need no downloaded data), and a second dataset (BGL) has been run, with weak results for the unsupervised models (below).
 
 ## The result that matters most
 
@@ -30,6 +30,15 @@ How to read it:
 - Cause (`scripts/drift_replay.py`): from hour 31 of the 38.7-hour log, the usual session shape changes (median 13 events instead of 19). Models trained on earlier data flag about 59% of normal traffic afterwards (isolation forest F1 0.05, LSTM 0.05).
 - Monitor (`src/aiops/drift.py`): population stability index of session profiles against the previous hour, plus an alert-rate check. It triggered in all five hours when the isolation forest misfired, missed none, and raised one trigger in an hour where the forest was fine. It also fires in 6 of the 9 hours of the busy early period, so it is noisy there. The limits were set after looking at this one event, so this shows the monitor behaves sensibly on one real shift, not that it generalises.
 - Retrain on trigger (`scripts/retrain_on_trigger.py`): retraining the LSTM on data up to two hours after the trigger brings its flag rate back to 3.3% and F1 to 0.66 (precision 0.49, recall 0.998) on hours 35 to 38. Retraining the isolation forest the same way does not help (still flags 59%): two hours of the new workload are too rare in its training mix to change what it treats as typical.
+
+### What I tried to fix the drift failures, and what worked
+
+Run after the first version of this README (`scripts/recalibrate_eval.py`, `scripts/forest_window.py`). The stale models still rank sessions well in the drifted hours (average precision 0.75 to 0.85); what fails is the fixed cut-off, so I tried two repairs.
+
+- A cut-off that re-sets itself from recent scores (`src/aiops/recalibrate.py`, no labels, only the past, can only raise the cut-off). It did not work. Hourly bins cannot react to a shift that lasts one hour (the 33,683 sessions of hour 31 were 98% flagged). Ten-minute bins react, but then also suppress real bursts of failures: on the four original folds the sequence model's mean F1 fell from 0.68 to 0.61, and the gradient-boosting control from 0.99 to 0.90. A gate on the alert rate did not tell drift from bursts. One setting (10-minute bins, 60-minute trail, gated) looked good on those four folds (sequence model mean 0.79, worst fold 0.69), but I picked it by looking at them. On three new origins it gave no benefit and cost a little (sequence model mean 0.70 to 0.66; at origin 0.68 the isolation forest still flagged 47% of normal sessions). Not adopted and not used by the service (`reports/recalibrate.json`, `reports/recalibrate_heldout.json`).
+- Training the isolation forest only on recent data. This helped, unevenly (`reports/forest_window.json`, seven origins, window fixed at 12 hours before scoring). Mean F1 0.63 against 0.54 with all history. It rescued three origins where the old forest flagged most traffic (0.60: 0.63 to 0.97; 0.68: 0.07 to 0.59; 0.75: 0.45 to 0.72), hurt one (0.52: 0.95 to 0.50), and cannot help at the original shift (0.45, F1 0.08 either way) because the new workload is not in any recent data until it arrives. A 6-hour window did better still (mean 0.74), but I would be choosing it from these results, so it is a hint, not a result. One random seed per origin. Not tested for the LSTM, where retraining on a trigger already worked.
+
+So the drift failure is mitigated, not fixed: retraining repairs the LSTM after a trigger, a short training window helps the isolation forest in most cases, and nothing here handles the first hour of a sudden shift.
 
 ## Early detection and streaming
 
@@ -65,20 +74,21 @@ How to read it:
 
 `src/aiops/bgl.py` and `scripts/run_bgl.py` read LogHub's BGL (4.7 million lines, BlueGene/L at LLNL, downloaded 16 Dec 2026 from the same Zenodo record as HDFS) and run the same models with the same protocol. BGL has no session id, so a session is a window of 100 consecutive lines, labelled anomalous if any line carries an alert tag. The window size is a choice. 47,480 windows, 10.1% anomalous. Same cut-off protocol as HDFS (time split, cut-offs on validation, test scored once). 95% intervals are bootstrap over windows (`reports/bgl.json`).
 
-| Method | Precision | Recall | F1 (95% interval) | Share flagged on test |
-| --- | --- | --- | --- | --- |
-| Keyword rule | 0.635 | 1.000 | 0.776 (0.760 to 0.799) | 13.4% |
-| Isolation forest, no duration | 0.367 | 0.308 | 0.335 (0.306 to 0.365) | 7.1% |
-| Gradient boosting, no duration | 0.750 | 0.641 | 0.692 (0.669 to 0.716) | 7.3% |
-| Next-event LSTM, biggest surprise | 0.092 | 0.991 | 0.168 (0.158 to 0.179) | 91.9% |
+| Method | Precision | Recall | F1 (95% interval) | AUC | Share flagged on test |
+| --- | --- | --- | --- | --- | --- |
+| Keyword rule | 0.635 | 1.000 | 0.776 (0.760 to 0.799) | 0.973 | 13.4% |
+| Isolation forest, no duration | 0.367 | 0.308 | 0.335 (0.306 to 0.365) | 0.858 | 7.1% |
+| Gradient boosting, no duration | 0.750 | 0.641 | 0.692 (0.669 to 0.716) | 0.981 | 7.3% |
+| Next-event LSTM, biggest surprise | 0.141 | 0.917 | 0.245 (0.233 to 0.262) | 0.752 | 55.0% |
 
 What this shows:
 
-- The HDFS result does not transfer. The LSTM here is no better than flagging every window (that scores F1 about 0.16 at the test anomaly rate of 8.5%); its cut-off, chosen on validation, flagged 92% of test windows. I did not tune it to look better. In an earlier run with the same settings, before I fixed a reader bug, it scored F1 0.28, so it is also unstable here.
-- The keyword rule wins on F1. BGL severity levels (FATAL, ERROR) are nearly the alert tag, so a rule on them has recall 1.0. Gradient boosting does not beat it.
-- Likely reasons, not tested: BGL messages are far more varied (317 templates after folding rare ones, against 54), alerts are often single lines rather than a pattern across a session, and fixed 100-line windows cut incidents arbitrarily.
+- The first BGL run scored the LSTM at F1 0.168 (AUC 0.634), no better than flagging every window. Cause found afterwards: the sequence model reads at most 60 events per session, and BGL windows have 100, so it never saw the last 40 lines of any window. With the whole window it scores F1 0.245, AUC 0.752, AP 0.180 against a base rate of 0.085. That is a real improvement and still weak: its cut-off still flags 55% of test windows, and it is far behind the keyword rule and gradient boosting (`reports/bgl_before_fix.json` keeps the old run).
+- Window size was compared on validation data only (`scripts/bgl_windows.py`, `reports/bgl_windows.json`). Windows of 20, 50, 100 and 200 lines give LSTM validation AUC 0.64, 0.63, 0.68 and 0.64, within run-to-run noise (the same 100-line setting gave 0.72 and 0.68 in two runs). Longer windows helped the isolation forest (AUC 0.61, 0.63, 0.72, 0.77), but not the LSTM. I kept 100 lines, the usual choice. Two other ways of combining surprises (average, mean of the three biggest) were no better.
+- The keyword rule wins on F1 because BGL severity levels (FATAL, ERROR) nearly define the alert tag.
+- Likely reasons the LSTM is weak, not tested: BGL messages are far more varied (317 templates after folding rare ones, against 54), alerts are often single lines rather than unusual sequences, and fixed windows cut incidents arbitrarily.
 - Reader fixes found only by running real data: template ids overflowed 16 bits (BGL has over 11,000 distinct messages even after masking numbers), so ids are 32-bit and messages seen fewer than 100 times share one "rare" template (chosen from vocabulary size, not labels); bare hex words are masked; and lines with an empty message (34,470 of them, FATAL entries) were being dropped.
-- No BGL-specific tuning was done. A fair attempt would try other window sizes, a sliding window, and a model that uses the alert-tag-free fields.
+- No other BGL-specific tuning was done. A sliding window and a severity-aware model were not tried.
 
 ## Docker
 

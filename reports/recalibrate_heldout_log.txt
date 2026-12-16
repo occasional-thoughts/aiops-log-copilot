@@ -1,0 +1,12 @@
+origin 0.2: training ...
+origin 0.2: isolation fixed F1 0.645 (1.4%) -> adaptive F1 0.528 (1.0%)  gradient fixed F1 0.994 (2.8%) -> adaptive F1 0.888 (2.3%)  sequence fixed F1 0.745 (3.6%) -> adaptive F1 0.675 (3.1%)
+origin 0.52: training ...
+origin 0.52: isolation fixed F1 0.948 (3.1%) -> adaptive F1 0.942 (3.0%)  gradient fixed F1 0.591 (1.4%) -> adaptive F1 0.591 (1.4%)  sequence fixed F1 0.470 (1.0%) -> adaptive F1 0.413 (0.9%)
+origin 0.68: training ...
+origin 0.68: isolation fixed F1 0.070 (67.1%) -> adaptive F1 0.097 (46.9%)  gradient fixed F1 0.999 (2.4%) -> adaptive F1 0.999 (2.4%)  sequence fixed F1 0.886 (2.6%) -> adaptive F1 0.886 (2.6%)
+isolation forest | fixed                   F1 per fold [0.645, 0.948, 0.07]  mean 0.555  min 0.070
+isolation forest | gated_10min_trail_60min F1 per fold [0.528, 0.942, 0.097]  mean 0.522  min 0.097
+gradient boosting | fixed                  F1 per fold [0.994, 0.591, 0.999]  mean 0.861  min 0.591
+gradient boosting | gated_10min_trail_60min F1 per fold [0.888, 0.591, 0.999]  mean 0.826  min 0.591
+sequence model | fixed                     F1 per fold [0.745, 0.47, 0.886]  mean 0.700  min 0.470
+sequence model | gated_10min_trail_60min   F1 per fold [0.675, 0.413, 0.886]  mean 0.658  min 0.413

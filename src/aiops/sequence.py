@@ -95,8 +95,8 @@ def fit(train, val, events: int, epochs: int = 12, batch: int = 1024, patience: 
 @torch.no_grad()
 def scores(net: NextEvent, x: torch.Tensor, y: torch.Tensor, top: int = 3, batch: int = 4096) -> dict:
     """Three ways to turn a session's surprises into one number (higher is more suspicious):
-    the biggest surprise, the average surprise, and how many events were outside the model's top `top` guesses."""
-    out = {"biggest surprise": [], "average surprise": [], f"misses outside top {top}": []}
+    the biggest surprise, the mean of the three biggest, the average surprise, and how many events were outside the model's top `top` guesses."""
+    out = {"biggest surprise": [], "average surprise": [], "mean of 3 biggest surprises": [], f"misses outside top {top}": []}
     for lo in range(0, len(x), batch):
         xb, yb = x[lo:lo + batch], y[lo:lo + batch]
         logits = net(xb)
@@ -106,5 +106,6 @@ def scores(net: NextEvent, x: torch.Tensor, y: torch.Tensor, top: int = 3, batch
         guessed = (logits.topk(top, dim=-1).indices == target[..., None]).any(dim=-1)
         out["biggest surprise"].append(surprise.max(dim=1).values)
         out["average surprise"].append(surprise.sum(dim=1) / mask.sum(dim=1))
+        out["mean of 3 biggest surprises"].append(surprise.topk(min(3, surprise.shape[1]), dim=1).values.mean(dim=1))
         out[f"misses outside top {top}"].append(((~guessed) & mask).sum(dim=1).float())
     return {k: torch.cat(v).numpy() for k, v in out.items()}

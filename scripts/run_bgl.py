@@ -3,7 +3,8 @@
     python scripts/run_bgl.py [--window 100]
 Needs data/raw/BGL/BGL.log (LogHub BGL, not downloaded yet). Same protocol as HDFS: split by time (oldest 60% train,
 next 20% choose cut-offs, newest 20% scored once), no duration feature, sequence model scored by its biggest surprise
-(chosen on HDFS, not re-chosen here). Reports intervals as well. Writes reports/bgl.json.
+(chosen on HDFS, not re-chosen here). The sequence model reads the whole window (before 16 Dec 2026 it read only the
+first 60 events of 100: see reports/bgl_before_fix.json and reports/bgl_windows.json). Reports intervals as well. Writes reports/bgl.json.
 """
 
 import json
@@ -20,7 +21,7 @@ from aiops.config import DATA, REPORTS, SPLIT
 BGL_LOG = DATA / "raw" / "BGL" / "BGL.log"
 
 
-def run(events, blocks, templates, labels, epochs: int = 12) -> dict:
+def run(events, blocks, templates, labels, epochs: int = 12, window: int = 100) -> dict:
     k = len(templates)
     s = sessions.build(events, blocks, k)
     train, val, test = sessions.split_by_time(s.start, SPLIT)
@@ -36,8 +37,8 @@ def run(events, blocks, templates, labels, epochs: int = 12) -> dict:
         scores["gradient boosting"] = (booster.predict(x["val"]), booster.predict(x["test"]), None)
     normal_train, normal_val = train[y[train] == 0], val[y[val] == 0]
     if len(normal_train) and len(normal_val):
-        net = sequence.fit(sequence.encode(s, normal_train, k), sequence.encode(s, normal_val, k), k, epochs=epochs, log=lambda m: None)
-        got = {n: sequence.scores(net, *sequence.encode(s, p, k))["biggest surprise"] for n, p in (("val", val), ("test", test))}
+        net = sequence.fit(sequence.encode(s, normal_train, k, window), sequence.encode(s, normal_val, k, window), k, epochs=epochs, log=lambda m: None)
+        got = {n: sequence.scores(net, *sequence.encode(s, p, k, window))["biggest surprise"] for n, p in (("val", val), ("test", test))}
         scores["sequence model (biggest surprise)"] = (got["val"], got["test"], None)
     for name, (v, t, cut) in scores.items():
         cut = evaluate.best_cut(y[val], v) if cut is None else cut
@@ -56,7 +57,7 @@ def main() -> None:
     with open(BGL_LOG, errors="replace") as handle:
         events, blocks, templates, labels, skipped = bgl.read_log(handle, window)
     print(f"{len(blocks):,} windows of {window} lines, {int(labels.sum()):,} anomalous ({labels.mean():.1%}), {len(templates)} templates, {skipped} unreadable lines")
-    out = run(events, blocks, templates, labels)
+    out = run(events, blocks, templates, labels, window=window)
     out["window_lines"] = window
     for name, r in out.items():
         if isinstance(r, dict) and "f1" in r:

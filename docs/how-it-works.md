@@ -91,10 +91,17 @@ How do you stop prompt injection from logs? The model never sees log text, never
 
 What would you do on a new system? Use the LSTM idea, since it needs only normal logs, add Drain for parsing, set the cut-off on a window that includes a workload change, and run the drift monitor from day one.
 
-Did it work on a second dataset? Not well. On BGL (supercomputer log, 100-line windows) the LSTM is no better than flagging every window (F1 0.17), the isolation forest scores 0.34, gradient boosting 0.69, and a keyword rule on severity 0.78. HDFS sessions are tidy and the anomalies are unusual sequences. BGL alerts are often single lines and windows cut them arbitrarily. I did not tune it after seeing this. The reader needed three fixes that only real data exposed (32-bit ids, rare-message folding, empty-message lines).
+Did it work on a second dataset? Not well. On BGL (supercomputer log, 100-line windows) the LSTM is no better than flagging every window (F1 0.17), the isolation forest scores 0.34, gradient boosting 0.69, and a keyword rule on severity 0.78. HDFS sessions are tidy and the anomalies are unusual sequences. BGL alerts are often single lines and windows cut them arbitrarily. Later I found a real bug (the LSTM read only 60 of each window's 100 events); fixing it lifted F1 to 0.25, which is still weak. The reader needed three fixes that only real data exposed (32-bit ids, rare-message folding, empty-message lines).
 
 What is not done? CI runs on GitHub but only the tests that need no data (104 passed, 1 skipped); the experiments are not rerun there. The Docker image is built and the approval flow was tested inside it.
 
 ## Words to know
 
 Precision, recall, F1, average precision. Isolation forest. TreeSHAP. Population stability index (PSI). Right-censoring (sessions cut off by the end of the log). Rolling-origin evaluation. Hash chain. Open-world (message types never seen in training).
+
+
+## After the first round: what I tried to fix
+
+BGL LSTM: a read-length bug (60 of 100 events), fixed, F1 0.17 to 0.25, still behind the simple rules.
+Drift: a cut-off that re-sets itself from recent scores did not generalise (no gain on three new origins, small loss), so it is not used. Training the isolation forest on only the last 12 hours helped in most cases (mean F1 0.54 to 0.63) but hurt one origin and cannot help during the first hour of a shift.
+Interview line: "I tried three ways to make the cut-off adapt and none held up on new data, which taught me that choosing a setting on the same folds I score is the real trap."

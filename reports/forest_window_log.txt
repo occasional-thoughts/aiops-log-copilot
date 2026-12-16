@@ -1,0 +1,10 @@
+origin 0.20 all history: F1 0.645 flagged 1.4% (n=115012)  last 12 h: F1 0.645 flagged 1.4% (n=78707)  last 6 h: F1 0.651 flagged 1.4% (n=7632)
+origin 0.30 all history: F1 0.944 flagged 1.9% (n=172518)  last 12 h: F1 0.937 flagged 1.9% (n=104174)  last 6 h: F1 0.936 flagged 1.9% (n=65119)
+origin 0.45 all history: F1 0.082 flagged 62.5% (n=258777)  last 12 h: F1 0.082 flagged 62.5% (n=150730)  last 6 h: F1 0.081 flagged 62.5% (n=45566)
+origin 0.52 all history: F1 0.948 flagged 3.1% (n=299031)  last 12 h: F1 0.497 flagged 1.1% (n=100777)  last 6 h: F1 0.977 flagged 3.4% (n=85200)
+origin 0.60 all history: F1 0.633 flagged 1.7% (n=345036)  last 12 h: F1 0.970 flagged 3.4% (n=131826)  last 6 h: F1 0.990 flagged 3.5% (n=89517)
+origin 0.68 all history: F1 0.070 flagged 67.1% (n=391041)  last 12 h: F1 0.586 flagged 5.6% (n=177830)  last 6 h: F1 0.826 flagged 2.9% (n=104978)
+origin 0.75 all history: F1 0.446 flagged 3.6% (n=431295)  last 12 h: F1 0.719 flagged 1.3% (n=218084)  last 6 h: F1 0.719 flagged 1.3% (n=145232)
+all history  F1 mean 0.538  min 0.070  per origin [0.645, 0.944, 0.082, 0.948, 0.633, 0.07, 0.446]
+last 12 h    F1 mean 0.634  min 0.082  per origin [0.645, 0.937, 0.082, 0.497, 0.97, 0.586, 0.719]
+last 6 h     F1 mean 0.740  min 0.081  per origin [0.651, 0.936, 0.081, 0.977, 0.99, 0.826, 0.719]

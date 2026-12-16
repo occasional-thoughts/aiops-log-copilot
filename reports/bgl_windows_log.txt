@@ -1,0 +1,24 @@
+window 20 ...
+  keyword rule                       AUC 0.838  AP 0.240  lift 2.58
+  isolation forest                   AUC 0.613  AP 0.128  lift 1.37
+  gradient boosting                  AUC 0.893  AP 0.516  lift 5.56
+  sequence: biggest surprise         AUC 0.643  AP 0.143  lift 1.55
+  sequence: average surprise         AUC 0.576  AP 0.188  lift 2.03
+  sequence: mean of 3 biggest surprises AUC 0.609  AP 0.135  lift 1.45
+  sequence: misses outside top 3     AUC 0.593  AP 0.143  lift 1.54
+window 50 ...
+  keyword rule                       AUC 0.834  AP 0.261  lift 2.48
+  isolation forest                   AUC 0.626  AP 0.156  lift 1.48
+  gradient boosting                  AUC 0.878  AP 0.479  lift 4.54
+  sequence: biggest surprise         AUC 0.632  AP 0.146  lift 1.38
+  sequence: average surprise         AUC 0.552  AP 0.121  lift 1.15
+  sequence: mean of 3 biggest surprises AUC 0.630  AP 0.144  lift 1.37
+  sequence: misses outside top 3     AUC 0.493  AP 0.100  lift 0.95
+window 100 ...
+  keyword rule                       AUC 0.830  AP 0.287  lift 2.39
+  isolation forest                   AUC 0.722  AP 0.295  lift 2.46
+  gradient boosting                  AUC 0.877  AP 0.540  lift 4.49
+  sequence: biggest surprise         AUC 0.678  AP 0.196  lift 1.63
+  sequence: average surprise         AUC 0.530  AP 0.139  lift 1.16
+  sequence: mean of 3 biggest surprises AUC 0.667  AP 0.193  lift 1.60
+  sequence: misses outside top 3     AUC 0.469  AP 0.107  lift 0.89

@@ -1,0 +1,762 @@
+{
+  "folds": [
+    {
+      "origin": 0.3,
+      "test_anomaly_rate": 0.02156296734253817,
+      "models": {
+        "isolation forest": {
+          "fixed": {
+            "precision": 0.9937555753791257,
+            "recall": 0.8983870967741936,
+            "f1": 0.9436679373146971,
+            "flagged": 1121,
+            "flagged_share": 0.0194936180572462
+          },
+          "average_precision": 0.9735538442990699,
+          "validation_flag_share": 0.025110423260181546,
+          "hourly_2h (first design)": {
+            "precision": 0.9937555753791257,
+            "recall": 0.8983870967741936,
+            "f1": 0.9436679373146971,
+            "flagged": 1121,
+            "flagged_share": 0.0194936180572462
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 0.9908854166666666,
+            "recall": 0.6137096774193549,
+            "f1": 0.75796812749004,
+            "flagged": 768,
+            "flagged_share": 0.01335512816053977
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 0.9908854166666666,
+            "recall": 0.6137096774193549,
+            "f1": 0.75796812749004,
+            "flagged": 768,
+            "flagged_share": 0.01335512816053977
+          },
+          "gated_5min_trail_15min": {
+            "precision": 0.9925133689839573,
+            "recall": 0.7483870967741936,
+            "f1": 0.8533333333333333,
+            "flagged": 935,
+            "flagged_share": 0.016259172955865476
+          },
+          "gated_10min_trail_60min": {
+            "precision": 0.9946380697050938,
+            "recall": 0.8975806451612903,
+            "f1": 0.9436201780415431,
+            "flagged": 1119,
+            "flagged_share": 0.019458839077661463
+          }
+        },
+        "gradient boosting": {
+          "fixed": {
+            "precision": 0.9983844911147012,
+            "recall": 0.9967741935483871,
+            "f1": 0.9975786924939467,
+            "flagged": 1238,
+            "flagged_share": 0.02152818836295343
+          },
+          "average_precision": 0.9998984355091549,
+          "validation_flag_share": 0.02804924703509199,
+          "hourly_2h (first design)": {
+            "precision": 0.9983844911147012,
+            "recall": 0.9967741935483871,
+            "f1": 0.9975786924939467,
+            "flagged": 1238,
+            "flagged_share": 0.02152818836295343
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 0.9977037887485649,
+            "recall": 0.7008064516129032,
+            "f1": 0.8233064898152533,
+            "flagged": 871,
+            "flagged_share": 0.015146245609153827
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 0.9977037887485649,
+            "recall": 0.7008064516129032,
+            "f1": 0.8233064898152533,
+            "flagged": 871,
+            "flagged_share": 0.015146245609153827
+          },
+          "gated_5min_trail_15min": {
+            "precision": 0.9981220657276996,
+            "recall": 0.8572580645161291,
+            "f1": 0.9223427331887203,
+            "flagged": 1065,
+            "flagged_share": 0.01851980662887351
+          },
+          "gated_10min_trail_60min": {
+            "precision": 0.9983831851253031,
+            "recall": 0.9959677419354839,
+            "f1": 0.9971740008074282,
+            "flagged": 1237,
+            "flagged_share": 0.021510798873161062
+          }
+        },
+        "sequence model": {
+          "fixed": {
+            "precision": 0.9802867383512545,
+            "recall": 0.882258064516129,
+            "f1": 0.928692699490662,
+            "flagged": 1116,
+            "flagged_share": 0.019406670608284354
+          },
+          "average_precision": 0.9463482444857372,
+          "validation_flag_share": 0.03672660244148437,
+          "hourly_2h (first design)": {
+            "precision": 0.9802867383512545,
+            "recall": 0.882258064516129,
+            "f1": 0.928692699490662,
+            "flagged": 1116,
+            "flagged_share": 0.019406670608284354
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 0.9725490196078431,
+            "recall": 0.6,
+            "f1": 0.74214463840399,
+            "flagged": 765,
+            "flagged_share": 0.013302959691162661
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 0.9737171464330413,
+            "recall": 0.6274193548387097,
+            "f1": 0.7631191760666993,
+            "flagged": 799,
+            "flagged_share": 0.013894202344103225
+          },
+          "gated_5min_trail_15min": {
+            "precision": 0.9801670146137788,
+            "recall": 0.757258064516129,
+            "f1": 0.8544131028207461,
+            "flagged": 958,
+            "flagged_share": 0.016659131221089973
+          },
+          "gated_10min_trail_60min": {
+            "precision": 0.9829290206648698,
+            "recall": 0.882258064516129,
+            "f1": 0.9298767530811729,
+            "flagged": 1113,
+            "flagged_share": 0.019354502138907246
+          }
+        }
+      }
+    },
+    {
+      "origin": 0.45,
+      "test_anomaly_rate": 0.027857962647375927,
+      "models": {
+        "isolation forest": {
+          "fixed": {
+            "precision": 0.04267919701940722,
+            "recall": 0.9581772784019975,
+            "f1": 0.08171848381601364,
+            "flagged": 35966,
+            "flagged_share": 0.6254303898723611
+          },
+          "average_precision": 0.45858829515797883,
+          "validation_flag_share": 0.014902792752060655,
+          "hourly_2h (first design)": {
+            "precision": 0.03033081752133738,
+            "recall": 0.5368289637952559,
+            "f1": 0.057417545733742824,
+            "flagged": 28354,
+            "flagged_share": 0.49306159357284457
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 0.18480378513776788,
+            "recall": 0.8289637952559301,
+            "f1": 0.3022303140646336,
+            "flagged": 7186,
+            "flagged_share": 0.12496087364796717
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 0.18480378513776788,
+            "recall": 0.8289637952559301,
+            "f1": 0.3022303140646336,
+            "flagged": 7186,
+            "flagged_share": 0.12496087364796717
+          },
+          "gated_5min_trail_15min": {
+            "precision": 0.1794628323385784,
+            "recall": 0.8258426966292135,
+            "f1": 0.2948517940717629,
+            "flagged": 7372,
+            "flagged_share": 0.1281953187493479
+          },
+          "gated_10min_trail_60min": {
+            "precision": 0.6705702647657841,
+            "recall": 0.8220973782771536,
+            "f1": 0.7386427369601796,
+            "flagged": 1964,
+            "flagged_share": 0.03415295795221368
+          }
+        },
+        "gradient boosting": {
+          "fixed": {
+            "precision": 0.9960835509138382,
+            "recall": 0.9525593008739076,
+            "f1": 0.9738353541799618,
+            "flagged": 1532,
+            "flagged_share": 0.026640698361910062
+          },
+          "average_precision": 0.9936365184516119,
+          "validation_flag_share": 0.01679824713942893,
+          "hourly_2h (first design)": {
+            "precision": 0.9943374858437146,
+            "recall": 0.5480649188514357,
+            "f1": 0.7066398390342052,
+            "flagged": 883,
+            "flagged_share": 0.01535491948666226
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 0.9967277486910995,
+            "recall": 0.9506866416978776,
+            "f1": 0.9731629392971246,
+            "flagged": 1528,
+            "flagged_share": 0.026571140402740584
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 0.9960835509138382,
+            "recall": 0.9525593008739076,
+            "f1": 0.9738353541799618,
+            "flagged": 1532,
+            "flagged_share": 0.026640698361910062
+          },
+          "gated_5min_trail_15min": {
+            "precision": 0.9960185799601858,
+            "recall": 0.9369538077403246,
+            "f1": 0.9655837889996784,
+            "flagged": 1507,
+            "flagged_share": 0.026205961117100825
+          },
+          "gated_10min_trail_60min": {
+            "precision": 0.9967191601049868,
+            "recall": 0.9481897627965044,
+            "f1": 0.9718490083173384,
+            "flagged": 1524,
+            "flagged_share": 0.026501582443571106
+          }
+        },
+        "sequence model": {
+          "fixed": {
+            "precision": 0.044323935478515895,
+            "recall": 1.0,
+            "f1": 0.08488541528679296,
+            "flagged": 36143,
+            "flagged_share": 0.6285083295656105
+          },
+          "average_precision": 0.6403725199889346,
+          "validation_flag_share": 0.018345911730949814,
+          "hourly_2h (first design)": {
+            "precision": 0.029559082892416225,
+            "recall": 0.5230961298377028,
+            "f1": 0.05595619658119657,
+            "flagged": 28350,
+            "flagged_share": 0.4929920356136751
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 0.1518716577540107,
+            "recall": 0.7091136079900124,
+            "f1": 0.2501651618586215,
+            "flagged": 7480,
+            "flagged_share": 0.1300733836469238
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 0.15444015444015444,
+            "recall": 0.7240948813982522,
+            "f1": 0.2545813672775156,
+            "flagged": 7511,
+            "flagged_share": 0.13061245783048725
+          },
+          "gated_5min_trail_15min": {
+            "precision": 0.25988023952095807,
+            "recall": 0.8127340823970037,
+            "f1": 0.39382940108892917,
+            "flagged": 5010,
+            "flagged_share": 0.08712134385977116
+          },
+          "gated_10min_trail_60min": {
+            "precision": 0.7046193884189981,
+            "recall": 0.6760299625468165,
+            "f1": 0.6900286715514494,
+            "flagged": 1537,
+            "flagged_share": 0.02672764581087191
+          }
+        }
+      }
+    },
+    {
+      "origin": 0.6,
+      "test_anomaly_rate": 0.035544117135603244,
+      "models": {
+        "isolation forest": {
+          "fixed": {
+            "precision": 0.9957983193277311,
+            "recall": 0.4637964774951076,
+            "f1": 0.6328437917222964,
+            "flagged": 952,
+            "flagged_share": 0.016554794282335757
+          },
+          "average_precision": 0.9978299068567441,
+          "validation_flag_share": 0.030170764789761068,
+          "hourly_2h (first design)": {
+            "precision": 1.0,
+            "recall": 0.4050880626223092,
+            "f1": 0.5766016713091922,
+            "flagged": 828,
+            "flagged_share": 0.014398497548081939
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 1.0,
+            "recall": 0.29892367906066536,
+            "f1": 0.4602636534839925,
+            "flagged": 611,
+            "flagged_share": 0.01062497826313776
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 1.0,
+            "recall": 0.32240704500978473,
+            "f1": 0.48760636330003704,
+            "flagged": 659,
+            "flagged_share": 0.011459673773171496
+          },
+          "gated_5min_trail_15min": {
+            "precision": 0.9946380697050938,
+            "recall": 0.363013698630137,
+            "f1": 0.5318996415770609,
+            "flagged": 746,
+            "flagged_share": 0.012972559385107642
+          },
+          "gated_10min_trail_60min": {
+            "precision": 1.0,
+            "recall": 0.3238747553816047,
+            "f1": 0.4892830746489283,
+            "flagged": 662,
+            "flagged_share": 0.011511842242548604
+          }
+        },
+        "gradient boosting": {
+          "fixed": {
+            "precision": 0.998046875,
+            "recall": 1.0,
+            "f1": 0.9990224828934506,
+            "flagged": 2048,
+            "flagged_share": 0.03561367509477272
+          },
+          "average_precision": 0.9999985659888893,
+          "validation_flag_share": 0.0340833999930442,
+          "hourly_2h (first design)": {
+            "precision": 1.0,
+            "recall": 0.8874755381604696,
+            "f1": 0.940383618455158,
+            "flagged": 1814,
+            "flagged_share": 0.031544534483358255
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 1.0,
+            "recall": 0.6614481409001957,
+            "f1": 0.7962308598351001,
+            "flagged": 1352,
+            "flagged_share": 0.023510590199283553
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 1.0,
+            "recall": 0.6956947162426614,
+            "f1": 0.8205424120023082,
+            "flagged": 1422,
+            "flagged_share": 0.024727854484749418
+          },
+          "gated_5min_trail_15min": {
+            "precision": 0.9970631424375918,
+            "recall": 0.6643835616438356,
+            "f1": 0.7974163241338814,
+            "flagged": 1362,
+            "flagged_share": 0.023684485097207247
+          },
+          "gated_10min_trail_60min": {
+            "precision": 1.0,
+            "recall": 0.7886497064579256,
+            "f1": 0.8818380743982495,
+            "flagged": 1612,
+            "flagged_share": 0.02803185754529962
+          }
+        },
+        "sequence model": {
+          "fixed": {
+            "precision": 0.9927611168562565,
+            "recall": 0.9393346379647749,
+            "f1": 0.9653092006033183,
+            "flagged": 1934,
+            "flagged_share": 0.0336312732584426
+          },
+          "average_precision": 0.9800934624895922,
+          "validation_flag_share": 0.03184015580982854,
+          "hourly_2h (first design)": {
+            "precision": 0.9954896907216495,
+            "recall": 0.7558708414872799,
+            "f1": 0.8592880978865406,
+            "flagged": 1552,
+            "flagged_share": 0.02698848815775745
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 0.9982713915298185,
+            "recall": 0.565068493150685,
+            "f1": 0.7216494845360825,
+            "flagged": 1157,
+            "flagged_share": 0.020119639689771502
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 0.9984025559105432,
+            "recall": 0.6115459882583171,
+            "f1": 0.7584951456310679,
+            "flagged": 1252,
+            "flagged_share": 0.021771641220046604
+          },
+          "gated_5min_trail_15min": {
+            "precision": 0.9929742388758782,
+            "recall": 0.6223091976516634,
+            "f1": 0.7651127819548872,
+            "flagged": 1281,
+            "flagged_share": 0.022275936424025318
+          },
+          "gated_10min_trail_60min": {
+            "precision": 0.9947916666666666,
+            "recall": 0.6541095890410958,
+            "f1": 0.7892561983471074,
+            "flagged": 1344,
+            "flagged_share": 0.023371474280944597
+          }
+        }
+      }
+    },
+    {
+      "origin": 0.75,
+      "test_anomaly_rate": 0.01093798907940041,
+      "models": {
+        "isolation forest": {
+          "fixed": {
+            "precision": 0.2897374701670644,
+            "recall": 0.9650238473767886,
+            "f1": 0.44566813509544784,
+            "flagged": 2095,
+            "flagged_share": 0.03643098111501408
+          },
+          "average_precision": 0.7699821205973435,
+          "validation_flag_share": 0.056620178763955066,
+          "hourly_2h (first design)": {
+            "precision": 0.2897374701670644,
+            "recall": 0.9650238473767886,
+            "f1": 0.44566813509544784,
+            "flagged": 2095,
+            "flagged_share": 0.03643098111501408
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 0.28185328185328185,
+            "recall": 0.9284578696343402,
+            "f1": 0.4324324324324325,
+            "flagged": 2072,
+            "flagged_share": 0.03603102284978959
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 0.2897374701670644,
+            "recall": 0.9650238473767886,
+            "f1": 0.44566813509544784,
+            "flagged": 2095,
+            "flagged_share": 0.03643098111501408
+          },
+          "gated_5min_trail_15min": {
+            "precision": 0.2897374701670644,
+            "recall": 0.9650238473767886,
+            "f1": 0.44566813509544784,
+            "flagged": 2095,
+            "flagged_share": 0.03643098111501408
+          },
+          "gated_10min_trail_60min": {
+            "precision": 0.2897374701670644,
+            "recall": 0.9650238473767886,
+            "f1": 0.44566813509544784,
+            "flagged": 2095,
+            "flagged_share": 0.03643098111501408
+          }
+        },
+        "gradient boosting": {
+          "fixed": {
+            "precision": 1.0,
+            "recall": 0.9920508744038156,
+            "f1": 0.9960095770151637,
+            "flagged": 624,
+            "flagged_share": 0.010851041630438563
+          },
+          "average_precision": 0.9994519287088947,
+          "validation_flag_share": 0.03731784509442493,
+          "hourly_2h (first design)": {
+            "precision": 1.0,
+            "recall": 0.9920508744038156,
+            "f1": 0.9960095770151637,
+            "flagged": 624,
+            "flagged_share": 0.010851041630438563
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 1.0,
+            "recall": 0.9920508744038156,
+            "f1": 0.9960095770151637,
+            "flagged": 624,
+            "flagged_share": 0.010851041630438563
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 1.0,
+            "recall": 0.9920508744038156,
+            "f1": 0.9960095770151637,
+            "flagged": 624,
+            "flagged_share": 0.010851041630438563
+          },
+          "gated_5min_trail_15min": {
+            "precision": 1.0,
+            "recall": 0.9920508744038156,
+            "f1": 0.9960095770151637,
+            "flagged": 624,
+            "flagged_share": 0.010851041630438563
+          },
+          "gated_10min_trail_60min": {
+            "precision": 1.0,
+            "recall": 0.9920508744038156,
+            "f1": 0.9960095770151637,
+            "flagged": 624,
+            "flagged_share": 0.010851041630438563
+          }
+        },
+        "sequence model": {
+          "fixed": {
+            "precision": 0.5862068965517241,
+            "recall": 1.0,
+            "f1": 0.7391304347826086,
+            "flagged": 1073,
+            "flagged_share": 0.018658922547212464
+          },
+          "average_precision": 0.9668747893604698,
+          "validation_flag_share": 0.038830730706361075,
+          "hourly_2h (first design)": {
+            "precision": 0.5862068965517241,
+            "recall": 1.0,
+            "f1": 0.7391304347826086,
+            "flagged": 1073,
+            "flagged_share": 0.018658922547212464
+          },
+          "bins_10min_trail_30min (second design)": {
+            "precision": 0.5862068965517241,
+            "recall": 1.0,
+            "f1": 0.7391304347826086,
+            "flagged": 1073,
+            "flagged_share": 0.018658922547212464
+          },
+          "gated_10min_trail_30min (main)": {
+            "precision": 0.5862068965517241,
+            "recall": 1.0,
+            "f1": 0.7391304347826086,
+            "flagged": 1073,
+            "flagged_share": 0.018658922547212464
+          },
+          "gated_5min_trail_15min": {
+            "precision": 0.5862068965517241,
+            "recall": 1.0,
+            "f1": 0.7391304347826086,
+            "flagged": 1073,
+            "flagged_share": 0.018658922547212464
+          },
+          "gated_10min_trail_60min": {
+            "precision": 0.5862068965517241,
+            "recall": 1.0,
+            "f1": 0.7391304347826086,
+            "flagged": 1073,
+            "flagged_share": 0.018658922547212464
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "isolation forest | fixed": {
+      "f1_per_fold": [
+        0.9436679373146971,
+        0.08171848381601364,
+        0.6328437917222964,
+        0.44566813509544784
+      ],
+      "f1_mean": 0.5259745869871137,
+      "f1_min": 0.08171848381601364
+    },
+    "isolation forest | hourly_2h (first design)": {
+      "f1_per_fold": [
+        0.9436679373146971,
+        0.057417545733742824,
+        0.5766016713091922,
+        0.44566813509544784
+      ],
+      "f1_mean": 0.5058388223632699,
+      "f1_min": 0.057417545733742824
+    },
+    "isolation forest | bins_10min_trail_30min (second design)": {
+      "f1_per_fold": [
+        0.75796812749004,
+        0.3022303140646336,
+        0.4602636534839925,
+        0.4324324324324325
+      ],
+      "f1_mean": 0.4882236318677746,
+      "f1_min": 0.3022303140646336
+    },
+    "isolation forest | gated_10min_trail_30min (main)": {
+      "f1_per_fold": [
+        0.75796812749004,
+        0.3022303140646336,
+        0.48760636330003704,
+        0.44566813509544784
+      ],
+      "f1_mean": 0.4983682349875396,
+      "f1_min": 0.3022303140646336
+    },
+    "isolation forest | gated_5min_trail_15min": {
+      "f1_per_fold": [
+        0.8533333333333333,
+        0.2948517940717629,
+        0.5318996415770609,
+        0.44566813509544784
+      ],
+      "f1_mean": 0.5314382260194012,
+      "f1_min": 0.2948517940717629
+    },
+    "isolation forest | gated_10min_trail_60min": {
+      "f1_per_fold": [
+        0.9436201780415431,
+        0.7386427369601796,
+        0.4892830746489283,
+        0.44566813509544784
+      ],
+      "f1_mean": 0.6543035311865246,
+      "f1_min": 0.44566813509544784
+    },
+    "gradient boosting | fixed": {
+      "f1_per_fold": [
+        0.9975786924939467,
+        0.9738353541799618,
+        0.9990224828934506,
+        0.9960095770151637
+      ],
+      "f1_mean": 0.9916115266456307,
+      "f1_min": 0.9738353541799618
+    },
+    "gradient boosting | hourly_2h (first design)": {
+      "f1_per_fold": [
+        0.9975786924939467,
+        0.7066398390342052,
+        0.940383618455158,
+        0.9960095770151637
+      ],
+      "f1_mean": 0.9101529317496184,
+      "f1_min": 0.7066398390342052
+    },
+    "gradient boosting | bins_10min_trail_30min (second design)": {
+      "f1_per_fold": [
+        0.8233064898152533,
+        0.9731629392971246,
+        0.7962308598351001,
+        0.9960095770151637
+      ],
+      "f1_mean": 0.8971774664906604,
+      "f1_min": 0.7962308598351001
+    },
+    "gradient boosting | gated_10min_trail_30min (main)": {
+      "f1_per_fold": [
+        0.8233064898152533,
+        0.9738353541799618,
+        0.8205424120023082,
+        0.9960095770151637
+      ],
+      "f1_mean": 0.9034234582531717,
+      "f1_min": 0.8205424120023082
+    },
+    "gradient boosting | gated_5min_trail_15min": {
+      "f1_per_fold": [
+        0.9223427331887203,
+        0.9655837889996784,
+        0.7974163241338814,
+        0.9960095770151637
+      ],
+      "f1_mean": 0.9203381058343609,
+      "f1_min": 0.7974163241338814
+    },
+    "gradient boosting | gated_10min_trail_60min": {
+      "f1_per_fold": [
+        0.9971740008074282,
+        0.9718490083173384,
+        0.8818380743982495,
+        0.9960095770151637
+      ],
+      "f1_mean": 0.9617176651345449,
+      "f1_min": 0.8818380743982495
+    },
+    "sequence model | fixed": {
+      "f1_per_fold": [
+        0.928692699490662,
+        0.08488541528679296,
+        0.9653092006033183,
+        0.7391304347826086
+      ],
+      "f1_mean": 0.6795044375408454,
+      "f1_min": 0.08488541528679296
+    },
+    "sequence model | hourly_2h (first design)": {
+      "f1_per_fold": [
+        0.928692699490662,
+        0.05595619658119657,
+        0.8592880978865406,
+        0.7391304347826086
+      ],
+      "f1_mean": 0.645766857185252,
+      "f1_min": 0.05595619658119657
+    },
+    "sequence model | bins_10min_trail_30min (second design)": {
+      "f1_per_fold": [
+        0.74214463840399,
+        0.2501651618586215,
+        0.7216494845360825,
+        0.7391304347826086
+      ],
+      "f1_mean": 0.6132724298953256,
+      "f1_min": 0.2501651618586215
+    },
+    "sequence model | gated_10min_trail_30min (main)": {
+      "f1_per_fold": [
+        0.7631191760666993,
+        0.2545813672775156,
+        0.7584951456310679,
+        0.7391304347826086
+      ],
+      "f1_mean": 0.628831530939473,
+      "f1_min": 0.2545813672775156
+    },
+    "sequence model | gated_5min_trail_15min": {
+      "f1_per_fold": [
+        0.8544131028207461,
+        0.39382940108892917,
+        0.7651127819548872,
+        0.7391304347826086
+      ],
+      "f1_mean": 0.6881214301617928,
+      "f1_min": 0.39382940108892917
+    },
+    "sequence model | gated_10min_trail_60min": {
+      "f1_per_fold": [
+        0.9298767530811729,
+        0.6900286715514494,
+        0.7892561983471074,
+        0.7391304347826086
+      ],
+      "f1_mean": 0.7870730144405846,
+      "f1_min": 0.6900286715514494
+    }
+  }
+}

@@ -74,3 +74,5 @@ Goal: close the gaps found in the rating (inflated supervised score, one split, 
 - [x] Docker build and run
 
 - [x] Pushed to a private GitHub repo (16 Dec 2026, approved); CI green: 104 passed, 1 skipped
+
+- [x] Failure fixes (16 Dec 2026): BGL LSTM truncation bug fixed (F1 0.17 to 0.25, still weak); self-adjusting cut-off tried and not adopted (held-out origins show no gain); isolation forest on a 12-hour training window helps unevenly (mean F1 0.54 to 0.63). 111 tests.

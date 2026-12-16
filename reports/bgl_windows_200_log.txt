@@ -1,0 +1,8 @@
+window 200 ...
+  keyword rule                       AUC 0.827  AP 0.327  lift 2.28
+  isolation forest                   AUC 0.774  AP 0.455  lift 3.16
+  gradient boosting                  AUC 0.879  AP 0.603  lift 4.19
+  sequence: biggest surprise         AUC 0.644  AP 0.208  lift 1.45
+  sequence: average surprise         AUC 0.491  AP 0.132  lift 0.92
+  sequence: mean of 3 biggest surprises AUC 0.628  AP 0.189  lift 1.32
+  sequence: misses outside top 3     AUC 0.544  AP 0.146  lift 1.01

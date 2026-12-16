@@ -1,0 +1,20 @@
+origin 0.3: training ...
+origin 0.3: isolation fixed F1 0.944 (1.9%) -> adaptive F1 0.944 (1.9%)  gradient fixed F1 0.998 (2.2%) -> adaptive F1 0.998 (2.2%)  sequence fixed F1 0.929 (1.9%) -> adaptive F1 0.929 (1.9%)
+origin 0.45: training ...
+origin 0.45: isolation fixed F1 0.082 (62.5%) -> adaptive F1 0.057 (49.3%)  gradient fixed F1 0.974 (2.7%) -> adaptive F1 0.707 (1.5%)  sequence fixed F1 0.085 (62.9%) -> adaptive F1 0.056 (49.3%)
+origin 0.6: training ...
+origin 0.6: isolation fixed F1 0.633 (1.7%) -> adaptive F1 0.577 (1.4%)  gradient fixed F1 0.999 (3.6%) -> adaptive F1 0.940 (3.2%)  sequence fixed F1 0.965 (3.4%) -> adaptive F1 0.859 (2.7%)
+origin 0.75: training ...
+origin 0.75: isolation fixed F1 0.446 (3.6%) -> adaptive F1 0.446 (3.6%)  gradient fixed F1 0.996 (1.1%) -> adaptive F1 0.996 (1.1%)  sequence fixed F1 0.739 (1.9%) -> adaptive F1 0.739 (1.9%)
+isolation forest | fixed                   F1 per fold [0.944, 0.082, 0.633, 0.446]  mean 0.526  min 0.082
+isolation forest | adaptive_1h             F1 per fold [0.944, 0.066, 0.489, 0.446]  mean 0.486  min 0.066
+isolation forest | adaptive_2h             F1 per fold [0.944, 0.057, 0.577, 0.446]  mean 0.506  min 0.057
+isolation forest | adaptive_4h             F1 per fold [0.917, 0.057, 0.577, 0.446]  mean 0.499  min 0.057
+gradient boosting | fixed                  F1 per fold [0.998, 0.974, 0.999, 0.996]  mean 0.992  min 0.974
+gradient boosting | adaptive_1h            F1 per fold [0.998, 0.883, 0.882, 0.996]  mean 0.940  min 0.882
+gradient boosting | adaptive_2h            F1 per fold [0.998, 0.707, 0.94, 0.996]  mean 0.910  min 0.707
+gradient boosting | adaptive_4h            F1 per fold [0.973, 0.707, 0.94, 0.996]  mean 0.904  min 0.707
+sequence model | fixed                     F1 per fold [0.929, 0.085, 0.965, 0.739]  mean 0.680  min 0.085
+sequence model | adaptive_1h               F1 per fold [0.929, 0.073, 0.798, 0.739]  mean 0.635  min 0.073
+sequence model | adaptive_2h               F1 per fold [0.929, 0.056, 0.859, 0.739]  mean 0.646  min 0.056
+sequence model | adaptive_4h               F1 per fold [0.907, 0.056, 0.859, 0.739]  mean 0.640  min 0.056
